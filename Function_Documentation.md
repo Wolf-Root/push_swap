@@ -4,4 +4,6 @@ Document every new function added to the project, including its **prototype** an
 
 ## Yaboualk — Functions
 
+`int ft_atoi(char *s)`: To transform a string of number to integer.
+
 ## Yfarhat — Functions
