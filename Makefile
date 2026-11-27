@@ -1,19 +1,18 @@
 NAME = push_swap
 CC = cc
-CFLAG = -Wall -Wextra -Werror
-AR = ar -rcs
+CFLAGS = -Wall -Wextra -Werror
 RM = rm -f
 
 SRCS = *.c
 OBJS = $(SRCS:.c=.o)
 
-all: $(name)
+all: $(NAME)
 
-$(name): $(OBJS)
-	$(AR) $(NAME) $(OBJS)
+$(NAME): $(OBJS)
+	$(CC) $(CFLAG) $(OBJS) -o $(NAME)
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAG) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	$(RM) $(OBJS)
