@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/27 22:14:28 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/11/28 14:18:35 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,6 @@
 
 // Functions prototypes.
 int	ft_atoi(const char *s);
-// push_swap.c
+int	ft_check_args(char **argv, char **strategy, int *bench);
 
 #endif
