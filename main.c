@@ -14,16 +14,27 @@
 
 int main(int argc, char **argv)
 {
-	t_strategy	*strategy;
+    t_strategy *strategy;
+    t_stack *a;
+    t_stack *b;
 
-	if (argc == 1)
-		return (0);
-	
-	strategy = (t_strategy *) malloc(sizeof(t_strategy));
-	if (!strategy)
-		return 0;
-	// parse_args(argc, **argv, *strategy);
-	parse_args(argc, argv, strategy);
+    if (argc < 2)
+        return (0);
+    strategy->strategy = "--adaptive";
+    strategy->bench = 0;
+    a->top = NULL;
+    a->size = 0;
+    b->top = NULL;
+    b->size = 0;
 
-	return (0);	
+    if (!parse_args(argc, argv, &strategy, &a))
+    {
+        write(1, "Error\n", 6);
+        return (1);
+    }
+    if (a->size = 0)
+        return (0);
+    stack_free(&a);
+    stack_free(&b);
+    return (0);
 }
