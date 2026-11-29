@@ -11,27 +11,43 @@
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
-# define PUSH_SWAP_H
+#define PUSH_SWAP_H
 
 // Include the headers.
-# include <unistd.h> // For `read` and `write`.
-# include <stdlib.h> // For `malloc`, `free` and `exit`.
-# include <stddef.h> // For size_t.
+#include <unistd.h> // For `read` and `write`.
+#include <stdlib.h> // For `malloc`, `free` and `exit`.
+#include <stddef.h> // For size_t.
 
 // Types
-typedef unsigned int	t_bool;
+typedef unsigned int t_bool;
 typedef struct s_strategy
 {
-	t_bool	simple;
-	t_bool	medium;
-	t_bool	complex;
-	t_bool	adaptive;
-	t_bool	bench;
-}	t_strategy;
+	char *strategy;
+	t_bool bench;
+} t_strategy;
+
+typedef struct s_node
+{
+	int value;
+	int rank;
+	struct s_node *next;
+} t_node;
+
+typedef struct s_stack
+{
+	t_node *top;
+	int size;
+} t_stack;
 
 // Functions prototypes.
-int	parse_args(int argc, char **argv, t_strategy *strategy);
-int	ft_strcmp(const char *s1, const char *s2);
-int	ft_atoi(const char *s);
+int ft_strcmp(const char *s1, const char *s2);
+int ft_atoi(const char *s);
+
+int parse_int(const char *s, int *out);
+int parse_args(int argc, char **argv, t_opts *opts, t_stack *a);
+t_node *node_new(int value);
+int stack_add_back(t_stack *s, int value);
+int stack_has(t_stack *s, int value);
+void stack_free(t_stack *s);
 
 #endif
