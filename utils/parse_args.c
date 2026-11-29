@@ -10,52 +10,53 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/push_swap.h"
+#include "includes/push_swap.h"
 #include <stdio.h>
 #include <unistd.h>
 
-int	parse_args(int argc, char **argv, t_strategy *strategy)
+static int parse_flag(const char *arg, t_strategy *strategy)
 {
-	if (argv[1][0] == '-' || argv[2][1] == '-')
-	{
-		printf("True\n");
-		if (ft_strcmp(argv[0], "--bench"))
-			strategy->bench = 1;
-		else if (ft_strcmp(argv[0], "--simple"))
-			strategy->simple = 1;
-		else if (ft_strcmp(argv[0], "--medium"))
-			strategy->medium = 1;
-		else if (ft_strcmp(argv[0], "--complex"))
-			strategy->complex = 1;
-		else if (ft_strcmp(argv[0], "--adaptive"))
-			strategy->adaptive = 1;
-		else
-		{
-			write(1, "Error\n", 6);
-			return 0;
-		};
-	}
-
-	printf("bench = %d\n", strategy->bench);
-	printf("simple = %d\n", strategy->simple);
-	printf("medium = %d\n", strategy->medium);
-	printf("complex = %d\n", strategy->complex);
-	printf("adaptive = %d\n", strategy->adaptive);
-
-	return 0;
+	if (!ft_strcmp(arg, "--bench"))
+		strategy->bench = 1;
+	else if (!ft_strcmp(arg, "--simple"))
+		strategy->strategy = "--simple";
+	else if (!ft_strcmp(arg, "--medium"))
+		strategy->strategy = "--medium";
+	else if (!ft_strcmp(arg, "--complex"))
+		strategy->strategy = "--complex";
+	else if (!ft_strcmp(arg, "--adaptive"))
+		strategy->strategy = "--adaptive";
+	else
+		return (0);
+	return (1);
 }
 
-int main(int argc, char **argv)
+static int handle_arg(char *arg, t_strategy *strategy, t_stack *a)
 {
-	t_strategy	*strategy;
+	int value;
 
-	if (argc < 2)
+	if (arg[0] == '-' && arg[1] == '-')
+		return (parse_flag(arg, strategy));
+	if (!parse_int(arg, &value))
 		return (0);
-	
-	strategy = (t_strategy *) malloc(sizeof(t_strategy));
-	if (!strategy)
-		return 0;
-	parse_args(argc, argv, strategy);
+	if (stack_has(a, value))
+		return (0);
+	return (stack_add_back(a, value));
+}
 
-	return (0);	
+int parse_args(int argc, char **argv, t_strategy *strategy, t_stack *a)
+{
+	int i;
+
+	i = 1;
+	while (i < argc)
+	{
+		if (!handle_arg(argv[i], strategy, a))
+		{
+			stack_free(a);
+			return (0);
+		}
+		i++;
+	}
+	return (1);
 }
