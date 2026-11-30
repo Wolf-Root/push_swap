@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/28 18:56:51 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:13:20 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,10 @@
 
 // Types
 typedef unsigned int t_bool;
+
 typedef struct s_strategy
 {
-	char *strategy;
+	const char *strategy;
 	t_bool bench;
 } t_strategy;
 
@@ -44,7 +45,7 @@ int ft_strcmp(const char *s1, const char *s2);
 int ft_atoi(const char *s);
 
 int parse_int(const char *s, int *out);
-int parse_args(int argc, char **argv, t_opts *opts, t_stack *a);
+int parse_args(int argc, char **argv, t_strategy *strategy, t_stack *a);
 t_node *node_new(int value);
 int stack_add_back(t_stack *s, int value);
 int stack_has(t_stack *s, int value);
