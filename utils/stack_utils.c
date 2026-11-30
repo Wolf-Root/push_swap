@@ -1,10 +1,22 @@
-#include "includes/push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 14:02:21 by yaboualk          #+#    #+#             */
+/*   Updated: 2026/11/30 14:14:08 by yaboualk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/push_swap.h"
 
 t_node *node_new(int value)
 {
     t_node *node;
 
-    node = malloc(sizeof(t_node));
+    node = (t_node *) malloc(sizeof(t_node));
     if (!node)
         return (NULL);
     node->value = value;
