@@ -6,13 +6,13 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:56:56 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/30 14:13:55 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:39:12 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static int parse_flag(const char *arg, t_strategy *strategy)
+static int	parse_flag(const char *arg, t_strategy *strategy)
 {
 	if (!ft_strcmp(arg, "--bench"))
 		strategy->bench = 1;
@@ -29,9 +29,9 @@ static int parse_flag(const char *arg, t_strategy *strategy)
 	return (1);
 }
 
-static int handle_arg(char *arg, t_strategy *strategy, t_stack *a)
+static int	handle_arg(char *arg, t_strategy *strategy, t_stack *a)
 {
-	int value;
+	int	value;
 
 	if (arg[0] == '-' && arg[1] == '-')
 		return (parse_flag(arg, strategy));
@@ -42,9 +42,9 @@ static int handle_arg(char *arg, t_strategy *strategy, t_stack *a)
 	return (stack_add_back(a, value));
 }
 
-int parse_args(int argc, char **argv, t_strategy *strategy, t_stack *a)
+int	parse_args(int argc, char **argv, t_strategy *strategy, t_stack *a)
 {
-	int i;
+	int	i;
 
 	i = 1;
 	while (i < argc)

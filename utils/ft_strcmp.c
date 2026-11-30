@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:57:35 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/28 16:12:41 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:37:31 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,5 @@ int	ft_strcmp(const char *s1, const char *s2)
 			return (s1[i] - s2[i]);
 		i++;
 	}
-	return  0;
+	return (0);
 }
-
-
