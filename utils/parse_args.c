@@ -6,13 +6,11 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:56:56 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/28 21:17:41 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:13:55 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/push_swap.h"
-#include <stdio.h>
-#include <unistd.h>
+#include "../includes/push_swap.h"
 
 static int parse_flag(const char *arg, t_strategy *strategy)
 {
