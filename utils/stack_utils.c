@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:02:21 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/30 14:41:52 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:58:55 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	stack_add_back(t_stack *s, int value)
 	return (1);
 }
 
-int	stack_has(t_stack *s, int value)
+int	is_in_stack(t_stack *s, int value)
 {
 	t_node	*current;
 
