@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:56:56 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/30 14:39:12 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:12:22 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,29 @@
 
 static int	parse_flag(const char *arg, t_strategy *strategy)
 {
-	if (!ft_strcmp(arg, "--bench"))
-		strategy->bench = 1;
-	else if (!ft_strcmp(arg, "--simple"))
+	if (!ft_strcmp(arg, "--bench") && strategy->bench != 1)
+		return (strategy->bench = 1, 1);
+	if (!ft_strcmp(arg, "--simple") && strategy->is_there_strategy == 0)
+	{
 		strategy->strategy = "--simple";
-	else if (!ft_strcmp(arg, "--medium"))
+		return (strategy->is_there_strategy = 1, 1);
+	}
+	if (!ft_strcmp(arg, "--medium") && strategy->is_there_strategy == 0)
+	{
 		strategy->strategy = "--medium";
-	else if (!ft_strcmp(arg, "--complex"))
+		return (strategy->is_there_strategy = 1, 1);
+	}
+	if (!ft_strcmp(arg, "--complex") && strategy->is_there_strategy == 0)
+	{
 		strategy->strategy = "--complex";
-	else if (!ft_strcmp(arg, "--adaptive"))
+		return (strategy->is_there_strategy = 1, 1);
+	}
+	if (!ft_strcmp(arg, "--adaptive") && strategy->is_there_strategy == 0)
+	{
 		strategy->strategy = "--adaptive";
-	else
-		return (0);
-	return (1);
+		return (strategy->is_there_strategy = 1, 1);
+	}
+	return (0);
 }
 
 static int	handle_arg(char *arg, t_strategy *strategy, t_stack *a)
@@ -37,7 +47,7 @@ static int	handle_arg(char *arg, t_strategy *strategy, t_stack *a)
 		return (parse_flag(arg, strategy));
 	if (!parse_int(arg, &value))
 		return (0);
-	if (stack_has(a, value))
+	if (is_in_stack(a, value))
 		return (0);
 	return (stack_add_back(a, value));
 }
