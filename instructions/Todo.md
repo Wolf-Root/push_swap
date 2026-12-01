@@ -11,27 +11,27 @@ Dates are not fixed. Adjust the days to your schedule.
 
 ## Progress overview
 
-| Area                            | Owner 	  | Status|
-|---                              |---    	  |---	|
-| Shared header                   | A+B   	  | [ ] 	|
-| Parsing and errors              | A     	  | [ ] 	|
-| Stack and 11 moves              | A     	  | [ ] 	|
-| Move function (print and count) | A     	  | [ ] 	|
-| Makefile                        | A     	  | [ ]   |
-| Disorder function               | B     	  | [ ] 	|
-| Ranking helper                  | B     	  | [ ] 	|
-| Simple O(n²)                    | A     	  | [ ] 	|
-| Medium O(n√n)                   | B     	  | [ ] 	|
-| Complex O(n log n)              | B     	  | [ ] 	|
-| Flags / strategy selection      | B     	  | [ ] 	|
-| Adaptive                        | A+B   	  | [ ] 	|
-| `--bench` mode                  | A     	  | [ ] 	|
+| Area                            | Owner 	    | Status|
+|---                              |---    	    |---	|
+| Shared header                   | A+B   	    | [ X ] |
+| Parsing and errors              | A     	    | [ X ] |
+| Stack and 11 moves              | A     	    | [ ] 	|
+| Move function (print and count) | A     	    | [ ] 	|
+| Makefile                        | A     	    | [ ]   |
+| Disorder function               | B     	    | [ ] 	|
+| Ranking helper                  | B     	    | [ ] 	|
+| Simple O(n²)                    | A     	    | [ ] 	|
+| Medium O(n√n)                   | B     	    | [ ] 	|
+| Complex O(n log n)              | B     	    | [ ] 	|
+| Flags / strategy selection      | B     	    | [ ] 	|
+| Adaptive                        | A+B   	    | [ ] 	|
+| `--bench` mode                  | A     	    | [ ] 	|
 | Performance targets             | B (A helps) | [ ] 	|
-| Testing                         | A+B		  | [ ] 	|
-| README                          | A+B		  | [ ] 	|
-| Cross-teaching                  | A+B		  | [ ] 	|
-| Bonus: checker                  | A 		  | [ ] 	|
-| Defense prep                    | A+B 		  | [ ] 	|
+| Testing                         | A+B		    | [ ] 	|
+| README                          | A+B		    | [ ] 	|
+| Cross-teaching                  | A+B		    | [ ] 	|
+| Bonus: checker                  | A 		    | [ ] 	|
+| Defense prep                    | A+B 		| [ ] 	|
 
 ---
 
@@ -47,7 +47,7 @@ Dates are not fixed. Adjust the days to your schedule.
 ---
 
 ## Day 1: Foundations
-- [ ] **A:** Argument parsing and flags
+- [ X ] **A:** Argument parsing and flags
 - [ ] **A:** Error handling
 - [ ] **B:** Disorder function and its tests
 - [ ] **B:** Ranking helper (numbers to ranks)

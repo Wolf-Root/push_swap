@@ -19,10 +19,10 @@ How to use this file: change `[ ]` to `[x]` when a task is done.
 ## Task 1: Parse the arguments
 **Goal:** read numbers and flags from `argv`.
 
-- [ ] Read the flags: `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench`
-- [ ] Flags can appear before the numbers
-- [ ] The first number is the **top** of stack a
-- [ ] Convert text to int yourself (write your own `ft_atoi` that checks overflow)
+- [ X ] Read the flags: `--simple`, `--medium`, `--complex`, `--adaptive`, `--bench`
+- [ X ] Flags can appear before the numbers
+- [ X ] The first number is the **top** of stack a
+- [ X ] Convert text to int
 
 **Test:** `./push_swap --simple 3 2 1` loads 3 numbers and detects the flag.
 
