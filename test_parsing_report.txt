@@ -1,0 +1,102 @@
+
+[0;34m=== No arguments ===[0m
+[0;32m[PASS][0m no arguments: print nothing, return 0
+
+[0;34m=== Valid numbers ===[0m
+[0;32m[PASS][0m single number
+[0;32m[PASS][0m two numbers
+[0;32m[PASS][0m three numbers
+[0;32m[PASS][0m already sorted
+[0;32m[PASS][0m reverse sorted
+[0;32m[PASS][0m zero
+[0;32m[PASS][0m negative number
+[0;32m[PASS][0m plus sign
+[0;32m[PASS][0m minus zero
+[0;32m[PASS][0m plus zero
+[0;32m[PASS][0m mixed negative and positive
+[0;32m[PASS][0m INT_MAX
+[0;32m[PASS][0m INT_MIN
+[0;32m[PASS][0m INT_MIN and INT_MAX together
+[0;32m[PASS][0m leading zeros
+[0;32m[PASS][0m many leading zeros (not an overflow)
+[0;32m[PASS][0m example from the subject
+[0;32m[PASS][0m example from the subject (5 numbers)
+
+[0;34m=== Invalid numbers ===[0m
+[0;32m[PASS][0m letters only
+[0;32m[PASS][0m word in the middle
+[0;32m[PASS][0m digits then letters
+[0;32m[PASS][0m letters then digits
+[0;32m[PASS][0m empty string
+[0;32m[PASS][0m empty string between numbers
+[0;32m[PASS][0m empty string with a number
+[0;32m[PASS][0m plus sign alone
+[0;32m[PASS][0m minus sign alone
+[0;32m[PASS][0m double sign +-
+[0;32m[PASS][0m double sign -+
+[0;32m[PASS][0m double sign --
+[0;32m[PASS][0m minus then letters
+[0;32m[PASS][0m decimal point
+[0;32m[PASS][0m comma
+[0;32m[PASS][0m hexadecimal
+[0;32m[PASS][0m scientific notation
+[0;32m[PASS][0m leading space
+[0;32m[PASS][0m trailing space
+[0;32m[PASS][0m tab character
+[0;32m[PASS][0m all numbers inside one argument
+[0;32m[PASS][0m one bad value among good ones
+
+[0;34m=== Overflow ===[0m
+[0;32m[PASS][0m INT_MAX + 1
+[0;32m[PASS][0m INT_MIN - 1
+[0;32m[PASS][0m very big positive
+[0;32m[PASS][0m very big negative
+[0;32m[PASS][0m bigger than long
+[0;32m[PASS][0m valid numbers then overflow
+[0;32m[PASS][0m overflow then valid numbers
+
+[0;34m=== Duplicates ===[0m
+[0;32m[PASS][0m two equal numbers
+[0;32m[PASS][0m duplicate at the end
+[0;32m[PASS][0m duplicate far apart
+[0;32m[PASS][0m duplicate neighbours
+[0;32m[PASS][0m 0 and -0
+[0;32m[PASS][0m 5 and +5
+[0;32m[PASS][0m 5 and 05
+[0;32m[PASS][0m -5 and -005
+[0;32m[PASS][0m duplicate INT_MIN
+[0;32m[PASS][0m duplicate INT_MAX
+
+[0;34m=== Flags ===[0m
+[0;32m[PASS][0m --simple before numbers
+[0;32m[PASS][0m --medium before numbers
+[0;32m[PASS][0m --complex before numbers
+[0;32m[PASS][0m --adaptive before numbers
+[0;32m[PASS][0m --bench before numbers
+[0;32m[PASS][0m flag after numbers
+[0;32m[PASS][0m flag in the middle
+[0;32m[PASS][0m strategy flag and --bench
+[0;32m[PASS][0m --bench after strategy flag and numbers
+[0;32m[PASS][0m flags with negative numbers
+[0;32m[PASS][0m only a flag, no numbers
+[0;32m[PASS][0m two strategy flags (last one wins)
+[0;32m[PASS][0m unknown flag
+[0;32m[PASS][0m unknown flag after numbers
+[0;32m[PASS][0m just two dashes
+[0;32m[PASS][0m flag in upper case
+[0;32m[PASS][0m flag with a typo
+[0;32m[PASS][0m flag with a value
+[0;32m[PASS][0m single dash flag
+[0;32m[PASS][0m valid flag, but duplicate numbers
+[0;32m[PASS][0m valid flag, but a bad number
+
+[0;34m=== Big inputs ===[0m
+[0;32m[PASS][0m 500 different numbers
+[0;32m[PASS][0m 500 numbers + a duplicate at the end
+[0;32m[PASS][0m a duplicate at the start + 500 numbers
+[0;32m[PASS][0m 500 numbers + a bad value
+[0;32m[PASS][0m 500 numbers with --bench
+
+---------------------------------
+Passed: [0;32m84[0m   Failed: [0;31m0[0m
+---------------------------------
