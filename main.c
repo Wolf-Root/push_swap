@@ -6,11 +6,12 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/30 14:36:37 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:13:09 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/push_swap.h"
+#include <stdio.h>
 
 int	main(int argc, char **argv)
 {
@@ -21,6 +22,7 @@ int	main(int argc, char **argv)
 	if (argc < 2)
 		return (0);
 	strategy.strategy = "--adaptive";
+	strategy.is_there_strategy = 0;
 	strategy.bench = 0;
 	a.top = NULL;
 	a.size = 0;
@@ -31,6 +33,21 @@ int	main(int argc, char **argv)
 		write(1, "Error\n", 6);
 		return (1);
 	}
+
+	printf("strategy == %s\n", strategy.strategy);
+	if (strategy.bench)
+		printf("benchmark mode enabled\n");
+	
+	t_node	*tmp = a.top;
+	int i = 0;
+
+	while (tmp)
+	{
+		printf("stack[%d] = %d\n", i, tmp->value);
+		tmp = tmp->next;
+		i++;
+	}
+
 	if (a.size == 0)
 		return (0);
 	stack_free(&a);
