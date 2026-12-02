@@ -18,6 +18,9 @@ int	main(int argc, char **argv)
 	t_strategy	strategy;
 	t_stack		a;
 	t_stack		b;
+	double		disorder;
+
+	disorder = 0;
 
 	if (argc < 2)
 		return (0);
@@ -33,10 +36,12 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-
+	if (a.size >= 2) 
+		disorder = ft_disorder_calculation(a);
 	printf("strategy == %s\n", strategy.strategy);
 	if (strategy.bench)
 		printf("benchmark mode enabled\n");
+
 	
 	t_node	*tmp = a.top;
 	int i = 0;
@@ -47,7 +52,7 @@ int	main(int argc, char **argv)
 		tmp = tmp->next;
 		i++;
 	}
-
+	printf("the disorder value is : %.2f\n", disorder);
 	if (a.size == 0)
 		return (0);
 	stack_free(&a);
