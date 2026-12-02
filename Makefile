@@ -3,7 +3,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -f
 
-SRCS = *.c
+SRCS = utils/ft_strcmp.c utils/parse_args.c utils/parse_int.c \
+	utils/stack_utils.c utils/ft_disorder_calculation.c main.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
