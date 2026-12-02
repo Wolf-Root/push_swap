@@ -1,4 +1,4 @@
-/* ************************************************************************** */
+	/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
@@ -50,5 +50,6 @@ t_node	*node_new(int value);
 int		stack_add_back(t_stack *s, int value);
 int		is_in_stack(t_stack *s, int value);
 void	stack_free(t_stack *s);
+double 	ft_disorder_calculation(t_stack a);
 
 #endif
