@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/01 15:13:52 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:02:00 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/push_swap.h"
 #include <stdio.h>
 
-int	main(int argc, char **argv)
+int main(int argc, char **argv)
 {
-	t_strategy	strategy;
-	t_stack		a;
-	t_stack		b;
-	double		disorder;
+	t_strategy strategy;
+	t_stack a;
+	t_stack b;
+	double disorder;
 
 	disorder = 0;
 
@@ -36,18 +36,19 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	if (a.size >= 2) 
+	if (a.size >= 2)
 		disorder = ft_disorder_calculation(a);
+
 	printf("strategy == %s\n", strategy.strategy);
 	if (strategy.bench)
-	{ 
+	{
 		ft_print_in_percentage(disorder);
 		write(1, "\n", 1);
 		printf("benchmark mode enabled\n");
 	}
-
-	
-	t_node	*tmp = a.top;
+	ft_ranking(&a, ft_compare_ints);
+	// ft_print_rank(a);
+	t_node *tmp = a.top;
 	int i = 0;
 
 	while (tmp)
@@ -56,7 +57,7 @@ int	main(int argc, char **argv)
 		tmp = tmp->next;
 		i++;
 	}
-	printf("the disorder value is : %.2f\n", disorder);
+	// printf("the disorder value is : %.2f\n", disorder);
 	if (a.size == 0)
 		return (0);
 	stack_free(&a);
