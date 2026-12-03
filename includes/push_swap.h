@@ -53,5 +53,8 @@ int		is_in_stack(t_stack *s, int value);
 void	stack_free(t_stack *s);
 double 	ft_disorder_calculation(t_stack a);
 void    ft_print_in_percentage(double disorder);
+int		ft_compare_ints(int a, int b);
+void	ft_ranking(t_stack *a, int (*f)(int, int));
+void 	ft_print_rank(t_stack a);
 
 #endif
