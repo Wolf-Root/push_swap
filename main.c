@@ -40,7 +40,11 @@ int	main(int argc, char **argv)
 		disorder = ft_disorder_calculation(a);
 	printf("strategy == %s\n", strategy.strategy);
 	if (strategy.bench)
+	{ 
+		ft_print_in_percentage(disorder);
+		write(1, "\n", 1);
 		printf("benchmark mode enabled\n");
+	}
 
 	
 	t_node	*tmp = a.top;

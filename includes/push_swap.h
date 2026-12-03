@@ -18,6 +18,7 @@
 # include <stdlib.h> // For `malloc`, `free` and `exit`.
 # include <stddef.h> // For size_t.
 # include <limits.h>	// For INT_MIN, INT_MAX
+# include "../utils/Libft/libft.h"
 
 // Types
 typedef unsigned int	t_bool;
@@ -51,5 +52,6 @@ int		stack_add_back(t_stack *s, int value);
 int		is_in_stack(t_stack *s, int value);
 void	stack_free(t_stack *s);
 double 	ft_disorder_calculation(t_stack a);
+void    ft_print_in_percentage(double disorder);
 
 #endif
