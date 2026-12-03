@@ -8,7 +8,8 @@ LIBFT_SRCS = utils/Libft/ft_putnbr_fd.c \
 			 utils/Libft/ft_putstr_fd.c
 
 SRCS = utils/ft_strcmp.c utils/parse_args.c utils/parse_int.c \
-	utils/stack_utils.c utils/ft_disorder_calculation.c main.c $(LIBFT_SRCS)
+		utils/stack_utils.c utils/ft_disorder_calculation.c utils/ft_ranking.c \
+		main.c $(LIBFT_SRCS)
 
 OBJS = $(SRCS:.c=.o)
 
