@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:38:04 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/04 18:52:19 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/04 20:21:35 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 static int	reverse(t_stack *s)
 {
-	t_node	*last;
 	t_node	*before_last;
 
 	if (s->size < 2)
@@ -22,10 +21,9 @@ static int	reverse(t_stack *s)
 	before_last = s->top;
 	while (before_last->next->next)
 		before_last = before_last->next;
-	last = before_last->next;
-	last->next = s->top;
+	before_last->next->next = s->top;
+	s->top = before_last->next;
 	before_last->next = NULL;
-	s->top = last;
 	return (1);
 }
 
