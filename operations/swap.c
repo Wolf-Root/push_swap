@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:52:49 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/03 16:23:11 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:28:50 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	swap(t_stack *s)
 	t_node	*one;
 	t_node	*two;
 
-	if (!s || !s->top || !s->top->next)
+	if (s->size < 2)
 		return (0);
 	one = s->top;
 	two = one->next;
