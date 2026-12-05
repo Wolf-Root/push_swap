@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:19:30 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/17 10:46:33 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:29:40 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include <stdio.h>
+#include <unistd.h>
 
 size_t	ft_strlen(char *str)
 {
@@ -40,17 +42,11 @@ static int	ft_handle_format(char format, va_list *list)
 		return (ft_putnbr(va_arg(*list, int)));
 	if (format == 'u')
 		return (ft_putnbr(va_arg(*list, unsigned int)));
-	if (format == 'x' || format == 'X')
-		return (ft_puthexa(va_arg(*list, unsigned int), format));
-	if (format == 'p')
-		return (ft_putptr(va_arg(*list, void *)));
+	if (format == 'f')
+		return (ft_putpercent(va_arg(*list, int)));
 	if (format == '%')
 		return (ft_putchar('%'));
-	if (ft_putchar('%') == -1)
-		return (-1);
-	if (ft_putchar(format) == -1)
-		return (-1);
-	return (2);
+	return (-1);
 }
 
 static int	ft_format(const char *format, va_list *list)

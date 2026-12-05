@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:20:44 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/17 10:47:04 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:35:30 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,6 @@ int		ft_putstr(char *str);
 int		ft_puthexa(unsigned long n, char format);
 int		ft_putnbr(long nbr);
 int		ft_putptr(void *ptr);
+int		ft_putpercent(int n);
 
 #endif

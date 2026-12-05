@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:53:57 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/17 10:47:38 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/05 21:32:26 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,29 +17,6 @@ int	ft_putstr(char *str)
 	if (!str)
 		return (write (1, "(null)", 6));
 	return (write(1, str, ft_strlen(str)));
-}
-
-int	ft_puthexa(unsigned long n, char format)
-{
-	int			count;
-	int			res;
-	const char	*base;
-
-	if (format == 'X')
-		base = "0123456789ABCDEF";
-	else
-		base = "0123456789abcdef";
-	count = 0;
-	if (n >= 16)
-	{
-		count = ft_puthexa(n / 16, format);
-		if (count == -1)
-			return (-1);
-	}
-	res = ft_putchar((base[n % 16]));
-	if (res == -1)
-		return (-1);
-	return (count + res);
 }
 
 static int	ft_putdigits(unsigned long nbr)
@@ -74,18 +51,30 @@ int	ft_putnbr(long nbr)
 	return (count + 1);
 }
 
-int	ft_putptr(void *ptr)
+int	ft_putpercent(int n)
 {
 	int	count;
 	int	res;
 
-	if (!ptr)
-		return (write(1, "(nil)", 5));
-	count = write(1, "0x", 2);
-	if (count == -1)
-		return (-1);
-	res = ft_puthexa((unsigned long) ptr, 'x');
+	count = 0;
+	res = ft_putnbr(n / 100);
 	if (res == -1)
 		return (-1);
-	return (count + res);
+	count += res;
+	res = ft_putchar('.');
+	if (res == -1)
+		return (-1);
+	count += res;
+	if (n % 100 < 10)
+	{
+		res = ft_putchar('0');
+		if (res == -1)
+			return (-1);
+		count += res;
+	}
+	res = ft_putnbr(n % 100);
+	if (res == -1)
+		return (-1);
+	count += res;
+	return (count);
 }
