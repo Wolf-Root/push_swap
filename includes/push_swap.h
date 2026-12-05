@@ -75,7 +75,6 @@ void	rrr(t_stack *a, t_stack *b);
 // Disorder && Rank
 double 	ft_disorder_calculation(t_stack a);
 void    ft_print_in_percentage(double disorder);
-int		ft_compare_ints(int a, int b);
-void	ft_ranking(t_stack *a, int (*f)(int, int));
+void	ft_ranking(t_stack *a);
 
 #endif

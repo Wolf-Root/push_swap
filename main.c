@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/05 18:06:58 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:17:02 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int main(int argc, char **argv)
 		printf("\nbenchmark mode enabled\n");
 	}
 	
-	ft_ranking(&a, ft_compare_ints);
+	ft_ranking(&a);
 	print_stack(&a, 'A');
 	
 	if (a.size == 0)
