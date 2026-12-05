@@ -19,6 +19,7 @@ int main(int argc, char **argv)
 	t_stack a;
 	t_stack b;
 	double disorder;
+	int sqrt;
 
 	disorder = 0;
 
@@ -58,6 +59,9 @@ int main(int argc, char **argv)
 		i++;
 	}
 	// printf("the disorder value is : %.2f\n", disorder);
+	// printf("sqrt = %i\nand size is %d\n", ft_calculate_sqrt(a.size), a.size);
+	sqrt = ft_calculate_sqrt(a.size);
+	medium_chunk_based(&a, sqrt);
 	if (a.size == 0)
 		return (0);
 	stack_free(&a);

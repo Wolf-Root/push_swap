@@ -56,5 +56,7 @@ void    ft_print_in_percentage(double disorder);
 int		ft_compare_ints(int a, int b);
 void	ft_ranking(t_stack *a, int (*f)(int, int));
 void 	ft_print_rank(t_stack a);
+int		ft_calculate_sqrt(int size);
+void 	medium_chunk_based(t_stack *a, int sqrt);
 
 #endif
