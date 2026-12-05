@@ -79,7 +79,7 @@
 [0;32m[PASS][0m --bench after strategy flag and numbers
 [0;32m[PASS][0m flags with negative numbers
 [0;32m[PASS][0m only a flag, no numbers
-[0;32m[PASS][0m two strategy flags (last one wins)
+[0;32m[PASS][0m two strategy flags are an error
 [0;32m[PASS][0m unknown flag
 [0;32m[PASS][0m unknown flag after numbers
 [0;32m[PASS][0m just two dashes
@@ -97,6 +97,90 @@
 [0;32m[PASS][0m 500 numbers + a bad value
 [0;32m[PASS][0m 500 numbers with --bench
 
+[0;34m=== Operations: sa sb ss pa pb ra rb rr rra rrb rrr ===[0m
+[0;32m[PASS][0m sa: 3 nodes
+[0;32m[PASS][0m sa: 2 nodes
+[0;32m[PASS][0m sa: 1 node does nothing
+[0;32m[PASS][0m sa: empty does nothing
+[0;32m[PASS][0m sa: does not touch b
+[0;32m[PASS][0m sb: 3 nodes
+[0;32m[PASS][0m sb: 2 nodes
+[0;32m[PASS][0m sb: 1 node does nothing
+[0;32m[PASS][0m sb: empty does nothing
+[0;32m[PASS][0m sb: does not touch a
+[0;32m[PASS][0m ss: both 3 nodes
+[0;32m[PASS][0m ss: b has 1 node
+[0;32m[PASS][0m ss: both empty
+[0;32m[PASS][0m sa twice = original
+[0;32m[PASS][0m pb: one
+[0;32m[PASS][0m pb: two (order in b)
+[0;32m[PASS][0m pb: all three
+[0;32m[PASS][0m pb: a empty does nothing
+[0;32m[PASS][0m pb: both empty
+[0;32m[PASS][0m pb: on top of a non-empty b
+[0;32m[PASS][0m pb: last node of a
+[0;32m[PASS][0m pa: one
+[0;32m[PASS][0m pa: two (order in a)
+[0;32m[PASS][0m pa: all three
+[0;32m[PASS][0m pa: b empty does nothing
+[0;32m[PASS][0m pa: on top of a non-empty a
+[0;32m[PASS][0m pb then pa = original
+[0;32m[PASS][0m pa then pb = original
+[0;32m[PASS][0m ra: 3 nodes
+[0;32m[PASS][0m ra: 2 nodes
+[0;32m[PASS][0m ra: 1 node does nothing
+[0;32m[PASS][0m ra: empty does nothing
+[0;32m[PASS][0m ra: 5 nodes
+[0;32m[PASS][0m ra: does not touch b
+[0;32m[PASS][0m ra x size = original
+[0;32m[PASS][0m rb: 3 nodes
+[0;32m[PASS][0m rb: 2 nodes
+[0;32m[PASS][0m rb: 1 node does nothing
+[0;32m[PASS][0m rb: empty does nothing
+[0;32m[PASS][0m rb: does not touch a
+[0;32m[PASS][0m rr: both 3 nodes
+[0;32m[PASS][0m rr: b has 1 node
+[0;32m[PASS][0m rr: b empty
+[0;32m[PASS][0m rr: both 2 nodes
+[0;32m[PASS][0m rra: 3 nodes
+[0;32m[PASS][0m rra: 2 nodes
+[0;32m[PASS][0m rra: 1 node does nothing
+[0;32m[PASS][0m rra: empty does nothing
+[0;32m[PASS][0m rra: 5 nodes
+[0;32m[PASS][0m rra: does not touch b
+[0;32m[PASS][0m rra x size = original
+[0;32m[PASS][0m rrb: 3 nodes
+[0;32m[PASS][0m rrb: 2 nodes
+[0;32m[PASS][0m rrb: 1 node does nothing
+[0;32m[PASS][0m rrb: empty does nothing
+[0;32m[PASS][0m rrb: does not touch a
+[0;32m[PASS][0m rrr: both 3 nodes
+[0;32m[PASS][0m rrr: b has 1 node
+[0;32m[PASS][0m rrr: b empty
+[0;32m[PASS][0m rrr: both 2 nodes
+[0;32m[PASS][0m ra then rra = original
+[0;32m[PASS][0m rra then ra = original
+[0;32m[PASS][0m rr then rrr = original
+[0;32m[PASS][0m ss twice = original
+[0;32m[PASS][0m ra then sa
+[0;32m[PASS][0m pb then ra
+[0;32m[PASS][0m pb pb then rb
+[0;32m[PASS][0m pb pb pb then rrb
+[0;32m[PASS][0m negative numbers: sa
+[0;32m[PASS][0m negative numbers: ra
+[0;32m[PASS][0m INT_MIN and INT_MAX: sa
+[0;32m[PASS][0m subject (section VI.4): sa
+[0;32m[PASS][0m subject (section VI.4): sa pb pb pb
+[0;32m[PASS][0m subject (section VI.4): ... rr
+[0;32m[PASS][0m subject (section VI.4): ... rrr
+[0;32m[PASS][0m subject (section VI.4): ... sa
+[0;32m[PASS][0m subject (section VI.4): ... pa pa pa
+[0;32m[PASS][0m subject: push_swap 2 1 3 6 5 8
+[0;32m[PASS][0m subject: push_swap --simple 5 4 3 2 1
+[0;32m[PASS][0m subject: checker example (OK)
+[0;32m[PASS][0m subject: checker example (KO)
+[0;32m[PASS][0m operations: no leaks or memory errors (valgrind)
+
 ---------------------------------
-Passed: [0;32m84[0m   Failed: [0;31m0[0m
+Passed: [0;32m166[0m   Failed: [0;31m0[0m   Time: 41.53 s
 ---------------------------------
