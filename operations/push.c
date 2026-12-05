@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:25:55 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/04 16:12:11 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/05 09:53:36 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ static void	push(t_stack *src, t_stack *des)
 	src->top = src->top->next;
 	src_head->next = des->top;
 	des->top = src_head;
+	src->size -= 1;
+	des->size += 1;
 }
 
 void	pa(t_stack *a, t_stack *b)
