@@ -1,0 +1,49 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rotate.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 09:55:12 by yaboualk          #+#    #+#             */
+/*   Updated: 2026/12/04 15:58:11 by yaboualk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/push_swap.h"
+
+static int	rotate(t_stack *s)
+{
+	t_node	*last;
+
+	if (s->size < 2)
+		return (0);
+	last = s->top;
+	while (last->next)
+		last = last->next;
+	last->next = s->top;
+	s->top = s->top->next;
+	last->next->next = NULL;
+	return (1);
+}
+
+void	ra(t_stack *a)
+{
+	if (!rotate(a))
+		return ;
+	write(1, "ra\n", 3);
+}
+
+void	rb(t_stack *b)
+{
+	if (!rotate(b))
+		return ;
+	write(1, "rb\n", 3);
+}
+
+void	rr(t_stack *a, t_stack *b)
+{
+	if (!rotate(a) || !rotate(b))
+		return ;
+	write(1, "rr\n", 3);
+}
