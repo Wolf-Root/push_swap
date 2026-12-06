@@ -4,9 +4,9 @@ CFLAGS = -Wall -Wextra -Werror
 RM = rm -f
 
 UTILS = utils/ft_strcmp.c utils/parse_args.c utils/parse_int.c utils/stack_utils.c utils/ft_disorder_calculation.c utils/ft_ranking.c
-FT_PRINTF_SRCS = ft_printf/ft_printf.c ft_printf/ft_printf_utils.c
+FT_PRINTF_SRCS = utils/ft_printf/ft_printf.c utils/ft_printf/ft_printf_utils.c
 OPERATIONS = operations/push.c  operations/reverse.c  operations/rotate.c  operations/swap.c
-SRCS = main.c $(UTILS) $(LIBFT_SRCS) $(OPERATIONS)
+SRCS = main.c $(UTILS) $(FT_PRINTF_SRCS) $(OPERATIONS)
 HEADERS = includes/*.h
 
 OBJS = $(SRCS:.c=.o)
