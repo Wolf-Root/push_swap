@@ -18,7 +18,7 @@
 # include <stdlib.h> // For `malloc`, `free` and `exit`.
 # include <stddef.h> // For size_t.
 # include <limits.h>	// For INT_MIN, INT_MAX
-# include "../utils/Libft/libft.h"
+# include "../utils/ft_printf/ft_printf.h"
 
 // Types
 typedef unsigned int	t_bool;
