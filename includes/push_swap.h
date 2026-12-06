@@ -30,6 +30,7 @@ typedef struct s_strategy
 	t_bool		bench;
 }	t_strategy;
 
+
 typedef struct s_node
 {
 	int				value;
@@ -43,6 +44,14 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
+typedef void (*ptr_func_algo)(t_stack *a, t_stack *b);
+
+typedef struct s_algo_selection 
+{
+	const char *flag;
+	ptr_func_algo selection;
+}	t_algorithm;
+
 // Functions prototypes:
 int		ft_strcmp(const char *s1, const char *s2);
 int		parse_int(const char *s, int *value);
@@ -51,5 +60,42 @@ t_node	*node_new(int value);
 int		stack_add_back(t_stack *s, int value);
 int		is_in_stack(t_stack *s, int value);
 void	stack_free(t_stack *s);
+double ft_disorder_calculation(t_stack a);
+void ft_ranking(t_stack *a, int (*f)(int a, int b));
+int ft_compare_ints(int a, int b);
+void ft_print_in_percentage(double disorder);
+int ft_calculate_sqrt(int size);
+void	pa(t_stack *a, t_stack *b);
+void	pb(t_stack *a, t_stack *b);
+void	rra(t_stack *a);
+void	rrb(t_stack *b);
+void	rrr(t_stack *a, t_stack *b);
+void	ra(t_stack *a);
+void	rb(t_stack *b);
+void	rr(t_stack *a, t_stack *b);
+void	sa(t_stack *a);
+void	sb(t_stack *b);
+void	ss(t_stack *a, t_stack *b);
+void algorithm_selection(t_strategy *t, t_stack *a, t_stack *b);
+void complex_algorithm(t_stack *a, t_stack *b);
+void simple_algorithm(t_stack *a, t_stack *b);
+void medium_chunk_based(t_stack *a, t_stack *b);
+void adaptive_algorithm(t_stack *a, t_stack *b);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #endif
