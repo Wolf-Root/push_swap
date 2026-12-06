@@ -6,11 +6,12 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/05 18:17:02 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:44:49 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/push_swap.h"
+#include "utils/ft_printf/ft_printf.h"
 #include <stdio.h>
 
 static void print_stack(t_stack *s, char name)
@@ -48,7 +49,7 @@ int main(int argc, char **argv)
 
 	if (strategy.bench)
 	{
-		ft_print_in_percentage(disorder);
+		ft_printf("Disorder = %f%%\n", disorder);
 		printf("\nbenchmark mode enabled\n");
 	}
 	
