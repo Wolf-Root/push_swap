@@ -6,23 +6,6 @@ static void move_to_a(t_stack *a, t_stack *b)
     while (b->size > 0)
         pa(a, b);
 }
-static int check_algorithm(t_stack *a)
-{
-    t_node *i;
-    t_node *j;
-
-    i = a->top;
-    j = i->next;
-
-    while (i && j)
-    {
-        if (i->value > j->value)
-            return (0);
-        i = i->next;
-        j = i->next;
-    }
-    return (1);
-}
 
 void medium_chunk_based(t_stack *a, t_stack *b)
 {

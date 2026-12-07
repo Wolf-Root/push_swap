@@ -76,6 +76,7 @@ void	rr(t_stack *a, t_stack *b);
 void	sa(t_stack *a);
 void	sb(t_stack *b);
 void	ss(t_stack *a, t_stack *b);
+int algorithm_checker(t_stack *a);
 void algorithm_selection(t_strategy *t, t_stack *a, t_stack *b);
 void complex_algorithm(t_stack *a, t_stack *b);
 void simple_algorithm(t_stack *a, t_stack *b);

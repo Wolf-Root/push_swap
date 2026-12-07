@@ -9,7 +9,8 @@ LIBFT_SRCS = utils/Libft/ft_putnbr_fd.c \
 
 ALGORITHMS_SRCS = utils/sorting_algorithms/ft_sqrt_calculation.c utils/sorting_algorithms/medium_chunk_based.c \
 			utils/sorting_algorithms/adaptive_algorithm.c utils/sorting_algorithms/simple_algorithm.c \
-			utils/sorting_algorithms/complex_algorithm.c utils/sorting_algorithms/algorithm_selection.c 
+			utils/sorting_algorithms/complex_algorithm.c utils/sorting_algorithms/algorithm_selection.c \
+			utils/sorting_algorithms/algorithm_checker.c
 
 OPERATIONS_SRCS = operations/push.c operations/reverse.c operations/rotate.c operations/swap.c
 

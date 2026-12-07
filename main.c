@@ -60,6 +60,20 @@ int main(int argc, char **argv)
 	// printf("the disorder value is : %.2f\n", disorder);
 	
 	algorithm_selection(&strategy, &a, &b);
+	if (!algorithm_checker(&a))
+	{
+		tmp = a.top;
+		i = 0;
+
+		while (tmp)
+		{
+			printf("stack[%d] = %d\n", i, tmp->value);
+			tmp = tmp->next;
+			i++;
+		}
+	}
+
+
 	if (a.size == 0)
 		return (0);
 	stack_free(&a);
