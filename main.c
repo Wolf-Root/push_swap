@@ -6,24 +6,22 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/06 14:44:49 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/06 18:14:30 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/push_swap.h"
-#include "utils/ft_printf/ft_printf.h"
-#include <stdio.h>
 
 static void print_stack(t_stack *s, char name)
 {
 	t_node *tmp = s->top;
 	int i = 0;
 	
-	printf("Stack %c size == %d\n",name, s->size);
+	ft_printf("Stack %c size == %d\n",name, s->size);
 
 	while (tmp)
 	{
-		printf("Stack %c[%d] %d Rank = %d\n", name, i++, tmp->value, tmp->rank);
+		ft_printf("Stack %c[%d] %d Rank = %d\n", name, i++, tmp->value, tmp->rank);
 		tmp = tmp->next;
 	}
 }
@@ -45,12 +43,12 @@ int main(int argc, char **argv)
 	if (a.size >= 2)
 		disorder = ft_disorder_calculation(a);
 	
-	printf("strategy == %s\n", strategy.strategy);
+	ft_printf("strategy == %s\n", strategy.strategy);
 
 	if (strategy.bench)
 	{
 		ft_printf("Disorder = %f%%\n", disorder);
-		printf("\nbenchmark mode enabled\n");
+		ft_printf("\nbenchmark mode enabled\n");
 	}
 	
 	ft_ranking(&a);
