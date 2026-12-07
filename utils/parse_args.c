@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:56:56 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/01 11:12:22 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:43:00 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,17 +39,44 @@ static int	parse_flag(const char *arg, t_strategy *strategy)
 	return (0);
 }
 
-static int	handle_arg(char *arg, t_strategy *strategy, t_stack *a)
+static int	add_number(char *arg, t_stack *a)
 {
 	int	value;
 
-	if (arg[0] == '-' && arg[1] == '-')
-		return (parse_flag(arg, strategy));
 	if (!parse_int(arg, &value))
 		return (0);
 	if (is_in_stack(a, value))
 		return (0);
 	return (stack_add_back(a, value));
+}
+
+static int	add_parts(char **parts, t_stack *a)
+{
+	int	i;
+
+	if (!parts || !parts[0])
+		return (0);
+	i = 0;
+	while (parts[i])
+	{
+		if (!add_number(parts[i], a))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+static int	handle_arg(char *arg, t_strategy *strategy, t_stack *a)
+{
+	char	**parts;
+	int		ok;
+
+	if (arg[0] == '-' && arg[1] == '-')
+		return (parse_flag(arg, strategy));
+	parts = ft_split(arg, ' ');
+	ok = add_parts(parts, a);
+	free_parts(parts);
+	return (ok);
 }
 
 int	parse_args(int argc, char **argv, t_strategy *strategy, t_stack *a)
