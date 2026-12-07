@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:20:44 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/05 21:35:30 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:55:48 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 
 # include <unistd.h>
 # include <stdarg.h>
+# include "../libft/libft.h"
 
 // ft_printf.c
-size_t	ft_strlen(char *str);
 int		ft_putchar(int c);
 int		ft_printf(const char *format, ...);
 

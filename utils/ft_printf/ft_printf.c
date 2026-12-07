@@ -6,23 +6,11 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:19:30 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/05 21:29:40 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:40:44 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <stdio.h>
-#include <unistd.h>
-
-size_t	ft_strlen(char *str)
-{
-	size_t	len;
-
-	len = 0;
-	while (*str++)
-		len++;
-	return (len);
-}
 
 int	ft_putchar(int c)
 {
