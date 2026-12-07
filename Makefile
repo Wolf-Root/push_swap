@@ -3,10 +3,17 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -f
 
+# SRCS
 UTILS = utils/ft_strcmp.c utils/parse_args.c utils/parse_int.c utils/stack_utils.c utils/ft_disorder_calculation.c utils/ft_ranking.c
-FT_PRINTF_SRCS = utils/ft_printf/ft_printf.c utils/ft_printf/ft_printf_utils.c
+
+LIBFT = utils/libft/ft_split.c utils/libft/ft_strlen.c utils/libft/ft_substr.c
+
+FT_PRINTF = utils/ft_printf/ft_printf.c utils/ft_printf/ft_printf_utils.c
+
 OPERATIONS = operations/push.c  operations/reverse.c  operations/rotate.c  operations/swap.c
-SRCS = main.c $(UTILS) $(FT_PRINTF_SRCS) $(OPERATIONS)
+
+SRCS = main.c $(UTILS) $(LIBFT) $(FT_PRINTF) $(OPERATIONS)
+
 HEADERS = includes/*.h
 
 OBJS = $(SRCS:.c=.o)
