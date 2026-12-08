@@ -60,8 +60,9 @@ int main(int argc, char **argv)
 	// printf("the disorder value is : %.2f\n", disorder);
 	
 	algorithm_selection(&strategy, &a, &b);
-	if (!algorithm_checker(&a))
-	{
+	//if (!algorithm_checker(&a))
+	//{
+		ft_putstr_fd("A", 1);
 		tmp = a.top;
 		i = 0;
 
@@ -71,7 +72,7 @@ int main(int argc, char **argv)
 			tmp = tmp->next;
 			i++;
 		}
-	}
+	//}
 
 
 	if (a.size == 0)
