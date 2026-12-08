@@ -1,4 +1,4 @@
-	/* ************************************************************************** */
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/04 20:30:49 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:45:36 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,9 @@
 # include <unistd.h> // For `read` and `write`.
 # include <stdlib.h> // For `malloc`, `free` and `exit`.
 # include <stddef.h> // For size_t.
-# include <limits.h> // For INT_MIN, INT_MAX
-# include "../utils/Libft/libft.h"
+# include <limits.h>	// For INT_MIN, INT_MAX
+# include "../utils/ft_printf/ft_printf.h"
+# include "../utils/libft/libft.h"
 
 // Types
 typedef unsigned int	t_bool;
@@ -98,5 +99,10 @@ void adaptive_algorithm(t_stack *a, t_stack *b);
 
 
 
+
+// Disorder && Rank
+double	ft_disorder_calculation(t_stack a);
+void	ft_print_in_percentage(double disorder);
+void	ft_ranking(t_stack *a);
 
 #endif

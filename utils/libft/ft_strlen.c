@@ -1,27 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/26 13:14:13 by username          #+#    #+#             */
-/*   Updated: 2026/10/26 15:17:27 by yfarhat          ###   ########.fr       */
+/*   Created: 2026/12/07 10:26:00 by yaboualk          #+#    #+#             */
+/*   Updated: 2026/12/07 10:26:03 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_putstr_fd(char *str, int fd)
+size_t	ft_strlen(const char *str)
 {
-	int	i;
+	size_t	len;
 
-	if (!str || fd < 0)
-		return ;
-	i = 0;
-	while (str[i])
-	{
-		write(fd, &str[i], 1);
-		i++;
-	}
+	len = 0;
+	while (*str++)
+		len++;
+	return (len);
 }
