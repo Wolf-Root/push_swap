@@ -8,20 +8,20 @@ void initilizing_algorithms(t_algorithm *arr)
     arr[3] = (t_algorithm){"--adaptive", adaptive_algorithm};
 }
 
-void algorithm_selection(t_strategy *t, t_stack *a, t_stack *b)
+void algorithm_selection(t_strategy *t, t_stack *a, t_stack *b, t_count_operations *count_operations)
 {
     int i;
     t_algorithm arr[4];
 
     initilizing_algorithms(arr);
     if (t->is_there_strategy == 0)
-        arr[3].selection(a, b);
+        arr[3].selection(a, b, count_operations);
     i = 0;
     while (i < 4)
     {
         if (!ft_strcmp(t->strategy, arr[i].flag))
         {
-            arr[i].selection(a, b);
+            arr[i].selection(a, b, count_operations);
             return;
         }
         i++;

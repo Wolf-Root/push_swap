@@ -12,7 +12,7 @@ static void find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
         t = t->next;
     }
 }
-static void phase_2(t_stack *a, t_stack *b)
+static void phase_2(t_stack *a, t_stack *b, t_count_operations *count_operations)
 {
     int top_rank;
     int pos;
@@ -24,18 +24,18 @@ static void phase_2(t_stack *a, t_stack *b)
     {
         if (b->top->rank == top_rank)
         { 
-            pa(a, b);
+            pa(a, b, count_operations);
             find_pos(t, &top_rank, &pos, b);
         } else {
             if (pos > b->size / 2)
-                rrb(b);
+                rrb(b, count_operations);
             else
-                rb(b);
+                rb(b, count_operations);
         }
     }
 }
 
-void medium_chunk_based(t_stack *a, t_stack *b)
+void medium_chunk_based(t_stack *a, t_stack *b, t_count_operations *count_operations)
 {
     int limit;
     t_node *t;
@@ -49,13 +49,13 @@ void medium_chunk_based(t_stack *a, t_stack *b)
     {   
         t = a->top;
         if (t->rank < limit)
-            pb(a, b);
+            pb(a, b, count_operations);
         else
-            ra(a);
+            ra(a, count_operations);
         if (t->rank < limit - chunk_size / 2)
-            rb(b);
+            rb(b, count_operations);
         if (b->size >= limit)
             limit += chunk_size;
     }
-    phase_2(a, b);
+    phase_2(a, b, count_operations);
 }
