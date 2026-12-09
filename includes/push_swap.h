@@ -3,47 +3,47 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/07 10:45:36 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:42:37 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
-# define PUSH_SWAP_H
+#define PUSH_SWAP_H
 
 // Include the headers.
-# include <unistd.h> // For `read` and `write`.
-# include <stdlib.h> // For `malloc`, `free` and `exit`.
-# include <stddef.h> // For size_t.
-# include <limits.h>	// For INT_MIN, INT_MAX
-# include "../utils/ft_printf/ft_printf.h"
-# include "../utils/libft/libft.h"
+#include <unistd.h> // For `read` and `write`.
+#include <stdlib.h> // For `malloc`, `free` and `exit`.
+#include <stddef.h> // For size_t.
+#include <limits.h> // For INT_MIN, INT_MAX
+#include "../utils/ft_printf/ft_printf.h"
+#include "../utils/libft/libft.h"
 
 // Types
-typedef unsigned int	t_bool;
+typedef unsigned int t_bool;
 
 typedef struct s_strategy
 {
-	const char	*strategy;
-	t_bool		is_there_strategy;
-	t_bool		bench;
-}	t_strategy;
+	const char *strategy;
+	t_bool is_there_strategy;
+	t_bool bench;
+} t_strategy;
 
 
 typedef struct s_node
 {
-	int				value;
-	int				rank;
-	struct s_node	*next;
-}	t_node;
+	int value;
+	int rank;
+	struct s_node *next;
+} t_node;
 
 typedef struct s_stack
 {
-	t_node	*top;
-	int		size;
-}	t_stack;
+	t_node *top;
+	int size;
+} t_stack;
 
 typedef struct operation_counts 
 {
@@ -69,8 +69,6 @@ typedef struct s_algo_selection
 	const char *flag;
 	ptr_func_algo selection;
 }	t_algorithm;
-
-
 
 // Functions prototypes:
 int		ft_strcmp(const char *s1, const char *s2);

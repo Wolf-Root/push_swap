@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/06 18:14:30 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:42:25 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ static void print_stack(t_stack *s, char name)
 {
 	t_node *tmp = s->top;
 	int i = 0;
-	
-	ft_printf("Stack %c size == %d\n",name, s->size);
+
+	ft_printf("Stack %c size == %d\n", name, s->size);
 
 	while (tmp)
 	{
@@ -25,6 +25,7 @@ static void print_stack(t_stack *s, char name)
 		tmp = tmp->next;
 	}
 }
+
 static void ft_bench(double disorder, t_strategy strategy, t_count_operations *count_operations)
 {
 		ft_printf("[bench] Disorder =  %f%%\n", disorder);
@@ -33,6 +34,7 @@ static void ft_bench(double disorder, t_strategy strategy, t_count_operations *c
 		ft_printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n", count_operations->sa, count_operations->sb, count_operations->ss, count_operations->pa, count_operations->pb);
 		ft_printf("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n", count_operations->ra, count_operations->rb, count_operations->rr, count_operations->rra, count_operations->rrb, count_operations->rrr);
 }
+
 int main(int argc, char **argv)
 {
 	t_strategy strategy = {"--adaptive", 0, 0};
@@ -62,7 +64,7 @@ int main(int argc, char **argv)
 	else 
 		algorithm_selection(&strategy, &a, &b, &count_operations);
 	print_stack(&a, 'A');
-	
+
 	if (a.size == 0)
 		return (0);
 	stack_free(&a);
