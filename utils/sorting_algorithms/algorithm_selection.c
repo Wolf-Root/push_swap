@@ -1,5 +1,16 @@
-#include "../../includes/push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   algorithm_selection.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yfarhat <yfarhat@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 18:38:12 by yfarhat           #+#    #+#             */
+/*   Updated: 2026/12/09 18:38:13 by yfarhat          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "../../includes/push_swap.h"
 void initilizing_algorithms(t_algorithm *arr)
 {
     arr[0] = (t_algorithm){"--simple", simple_algorithm};

@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   medium_chunk_based.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 18:39:57 by yfarhat           #+#    #+#             */
+/*   Updated: 2026/12/09 18:40:52 by yfarhat          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../../includes/push_swap.h"
 
@@ -23,10 +34,12 @@ static void phase_2(t_stack *a, t_stack *b, t_count_operations *count_operations
     while (b->size > 0)
     {
         if (b->top->rank == top_rank)
-        { 
+        {
             pa(a, b, count_operations);
             find_pos(t, &top_rank, &pos, b);
-        } else {
+        }
+        else
+        {
             if (pos > b->size / 2)
                 rrb(b, count_operations);
             else
@@ -46,7 +59,7 @@ void medium_chunk_based(t_stack *a, t_stack *b, t_count_operations *count_operat
     chunk_size = ft_calculate_sqrt(a->size);
     limit = chunk_size;
     while (a->size > 0)
-    {   
+    {
         t = a->top;
         if (t->rank < limit)
             pb(a, b, count_operations);

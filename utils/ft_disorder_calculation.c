@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   ft_disorder_calculation.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:29:49 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/07 10:49:03 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:42:11 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-double	ft_disorder_calculation(t_stack a)
+double ft_disorder_calculation(t_stack a)
 {
-	t_node	*i;
-	t_node	*j;
-	int		total_pairs;
-	int		mistakes;
+	t_node *i;
+	t_node *j;
+	int total_pairs;
+	int mistakes;
 
 	total_pairs = 0;
 	mistakes = 0;
@@ -34,7 +34,7 @@ double	ft_disorder_calculation(t_stack a)
 		}
 		i = i->next;
 		if (!i)
-			break ;
+			break;
 		j = i->next;
 	}
 	return ((double)mistakes / total_pairs);
