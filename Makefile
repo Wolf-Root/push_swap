@@ -13,9 +13,13 @@ LIBFT = utils/libft/ft_split.c utils/libft/ft_strlen.c utils/libft/ft_substr.c
 
 FT_PRINTF = utils/ft_printf/ft_printf.c utils/ft_printf/ft_printf_utils.c
 
+ALGORITHMS = utils/sorting_algorithms/adaptive_algorithm.c utils/sorting_algorithms/algorithm_checker.c utils/sorting_algorithms/algorithm_selection.c \
+				utils/sorting_algorithms/complex_algorithm.c utils/sorting_algorithms/ft_sqrt_calculation.c \
+				utils/sorting_algorithms/medium_chunk_based.c utils/sorting_algorithms/simple_algorithm.c
+
 OPERATIONS = operations/push.c  operations/reverse.c  operations/rotate.c  operations/swap.c
 
-SRCS = main.c $(UTILS) $(LIBFT) $(FT_PRINTF) $(OPERATIONS)
+SRCS = main.c $(UTILS) $(LIBFT) $(FT_PRINTF) $(OPERATIONS) $(ALGORITHMS)
 
 HEADERS = includes/*.h
 
