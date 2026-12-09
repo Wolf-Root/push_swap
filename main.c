@@ -54,7 +54,7 @@ int main(int argc, char **argv)
 	}
 	if (a.size >= 2)
 		disorder = ft_disorder_calculation(a);
-		ft_ranking(&a);
+	ft_ranking(&a);
 	if (strategy.bench)
 	{ 
 		count_operations.bench = 1;
