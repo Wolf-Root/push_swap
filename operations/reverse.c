@@ -27,12 +27,12 @@ static int reverse(t_stack *s)
 	return (1);
 }
 
-void rra(t_stack *a, t_count_operations *count_operations)
+void	rra(t_stack *a, t_count_operations *count_operations)
 {
 	if (!reverse(a))
-		return;
+		return ;
 	if (count_operations->bench == 1)
-	{
+	{ 
 		count_operations->rra++;
 		count_operations->total++;
 	}
@@ -40,12 +40,12 @@ void rra(t_stack *a, t_count_operations *count_operations)
 		write(1, "rra\n", 4);
 }
 
-void rrb(t_stack *b, t_count_operations *count_operations)
+void	rrb(t_stack *b, t_count_operations *count_operations)
 {
 	if (!reverse(b))
-		return;
+		return ;
 	if (count_operations->bench == 1)
-	{
+	{ 
 		count_operations->rrb++;
 		count_operations->total++;
 	}
@@ -53,12 +53,12 @@ void rrb(t_stack *b, t_count_operations *count_operations)
 		write(1, "rrb\n", 4);
 }
 
-void rrr(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void	rrr(t_stack *a, t_stack *b, t_count_operations *count_operations)
 {
 	if (!reverse(a) || !reverse(b))
-		return;
+		return ;
 	if (count_operations->bench == 1)
-	{
+	{ 
 		count_operations->rrr++;
 		count_operations->total++;
 	}

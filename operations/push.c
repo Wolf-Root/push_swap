@@ -24,14 +24,14 @@ static void push(t_stack *src, t_stack *des)
 	des->size += 1;
 }
 
-void pa(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void	pa(t_stack *a, t_stack *b, t_count_operations *count_operations)
 {
 	if (b->size < 1)
-		return;
-
+		return ;
+	
 	push(b, a);
 	if (count_operations->bench == 1)
-	{
+	{ 
 		count_operations->pa++;
 		count_operations->total++;
 	}
@@ -39,13 +39,13 @@ void pa(t_stack *a, t_stack *b, t_count_operations *count_operations)
 		write(1, "pa\n", 3);
 }
 
-void pb(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void	pb(t_stack *a, t_stack *b, t_count_operations *count_operations)
 {
 	if (a->size < 1)
 		return;
 	push(a, b);
 	if (count_operations->bench == 1)
-	{
+	{ 
 		count_operations->pb++;
 		count_operations->total++;
 	}

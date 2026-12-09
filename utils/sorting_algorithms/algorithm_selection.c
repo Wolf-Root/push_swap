@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../../includes/push_swap.h"
+
 void initilizing_algorithms(t_algorithm *arr)
 {
     arr[0] = (t_algorithm){"--simple", simple_algorithm};
