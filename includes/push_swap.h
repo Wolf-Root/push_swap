@@ -31,6 +31,7 @@ typedef struct s_strategy
 	t_bool		bench;
 }	t_strategy;
 
+
 typedef struct s_node
 {
 	int				value;
@@ -44,6 +45,33 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
+typedef struct operation_counts 
+{
+	int bench;
+	size_t pa;
+	size_t pb;
+	size_t rra;
+	size_t rrb;
+	size_t rrr;
+	size_t ra;
+	size_t	rb;
+	size_t	rr;
+	size_t	sa;
+	size_t	sb;
+	size_t	ss;
+	size_t total;
+}	t_count_operations;
+
+typedef void (*ptr_func_algo)(t_stack *a, t_stack *b ,t_count_operations *count_operations);
+
+typedef struct s_algo_selection 
+{
+	const char *flag;
+	ptr_func_algo selection;
+}	t_algorithm;
+
+
+
 // Functions prototypes:
 int		ft_strcmp(const char *s1, const char *s2);
 int		parse_int(const char *s, int *value);
@@ -52,30 +80,47 @@ t_node	*node_new(int value);
 int		stack_add_back(t_stack *s, int value);
 int		is_in_stack(t_stack *s, int value);
 void	stack_free(t_stack *s);
+double ft_disorder_calculation(t_stack a);
+void ft_ranking(t_stack *a);
+int ft_calculate_sqrt(int size);
+void	pa(t_stack *a, t_stack *b, t_count_operations *count_operations);
+void	pb(t_stack *a, t_stack *b, t_count_operations *count_operations);
+void	rra(t_stack *a, t_count_operations *count_operations);
+void	rrb(t_stack *b, t_count_operations *count_operations);
+void	rrr(t_stack *a, t_stack *b, t_count_operations *count_operations);
+void	ra(t_stack *a, t_count_operations *count_operations);
+void	rb(t_stack *b, t_count_operations *count_operations);
+void	rr(t_stack *a, t_stack *b, t_count_operations *count_operations);
+void	sa(t_stack *a, t_count_operations *count_operations);
+void	sb(t_stack *b, t_count_operations *count_operations);
+void	ss(t_stack *a, t_stack *b, t_count_operations *count_operations);
+int algorithm_checker(t_stack *a);
+void algorithm_selection(t_strategy *t, t_stack *a, t_stack *b, t_count_operations *count_operations);
+void complex_algorithm(t_stack *a, t_stack *b, t_count_operations *count_operations);
+void simple_algorithm(t_stack *a, t_stack *b, t_count_operations *count_operations);
+void medium_chunk_based(t_stack *a, t_stack *b, t_count_operations *count_operations);
+void adaptive_algorithm(t_stack *a, t_stack *b, t_count_operations *count_operations);
 
-// Operations:
-// Swap:
-void	sa(t_stack *a);
-void	sb(t_stack *b);
-void	ss(t_stack *a, t_stack *b);
 
-// Push:
-void	pa(t_stack *a, t_stack *b);
-void	pb(t_stack *a, t_stack *b);
 
-// Rotate:
-void	ra(t_stack *a);
-void	rb(t_stack *b);
-void	rr(t_stack *a, t_stack *b);
 
-// Reverse
-void	rra(t_stack *a);
-void	rrb(t_stack *b);
-void	rrr(t_stack *a, t_stack *b);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Disorder && Rank
 double	ft_disorder_calculation(t_stack a);
 void	ft_print_in_percentage(double disorder);
 void	ft_ranking(t_stack *a);
-
 #endif

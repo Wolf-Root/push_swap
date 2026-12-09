@@ -25,12 +25,22 @@ static void print_stack(t_stack *s, char name)
 		tmp = tmp->next;
 	}
 }
-
+static void ft_bench(double disorder, t_strategy strategy, t_count_operations *count_operations)
+{
+		ft_printf("[bench] Disorder =  %f%%\n", disorder);
+		ft_printf("[bench] strategy:  %s / O(%s)\n", strategy.strategy);
+		ft_printf("[bench] total_ops:  %d\n", count_operations->total);
+		ft_printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n", count_operations->sa, count_operations->sb, count_operations->ss, count_operations->pa, count_operations->pb);
+		ft_printf("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n", count_operations->ra, count_operations->rb, count_operations->rr, count_operations->rra, count_operations->rrb, count_operations->rrr);
+}
 int main(int argc, char **argv)
 {
 	t_strategy strategy = {"--adaptive", 0, 0};
 	t_stack a = {NULL, 0};
 	t_stack b = {NULL, 0};
+	t_count_operations count_operations = {0};
+
+	count_operations.bench = 0;
 	double disorder = 0;
 
 	if (argc < 2)
@@ -42,16 +52,15 @@ int main(int argc, char **argv)
 	}
 	if (a.size >= 2)
 		disorder = ft_disorder_calculation(a);
-	
-	ft_printf("strategy == %s\n", strategy.strategy);
-
+		ft_ranking(&a);
 	if (strategy.bench)
-	{
-		ft_printf("Disorder = %f%%\n", disorder);
-		ft_printf("\nbenchmark mode enabled\n");
+	{ 
+		count_operations.bench = 1;
+		algorithm_selection(&strategy, &a, &b, &count_operations);
+		ft_bench(disorder, strategy, &count_operations);
 	}
-	
-	ft_ranking(&a);
+	else 
+		algorithm_selection(&strategy, &a, &b, &count_operations);
 	print_stack(&a, 'A');
 	
 	if (a.size == 0)
