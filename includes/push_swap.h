@@ -6,7 +6,7 @@
 /*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/09 18:42:37 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/09 20:56:00 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,4 +121,10 @@ void adaptive_algorithm(t_stack *a, t_stack *b, t_count_operations *count_operat
 double	ft_disorder_calculation(t_stack a);
 void	ft_print_in_percentage(double disorder);
 void	ft_ranking(t_stack *a);
+
+// Algorithms
+int		is_sorted(t_stack s);
+void	sort_three(t_stack *a);
+void	simple(t_stack *a, t_stack *b);
+
 #endif
