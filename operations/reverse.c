@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   reverse.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:38:04 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/04 20:21:35 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:43:10 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static int	reverse(t_stack *s)
+static int reverse(t_stack *s)
 {
-	t_node	*before_last;
+	t_node *before_last;
 
 	if (s->size < 2)
 		return (0);
@@ -27,23 +27,41 @@ static int	reverse(t_stack *s)
 	return (1);
 }
 
-void	rra(t_stack *a)
+void	rra(t_stack *a, t_count_operations *count_operations)
 {
 	if (!reverse(a))
 		return ;
-	write(1, "rra\n", 4);
+	if (count_operations->bench == 1)
+	{ 
+		count_operations->rra++;
+		count_operations->total++;
+	}
+	else
+		write(1, "rra\n", 4);
 }
 
-void	rrb(t_stack *b)
+void	rrb(t_stack *b, t_count_operations *count_operations)
 {
 	if (!reverse(b))
 		return ;
-	write(1, "rrb\n", 4);
+	if (count_operations->bench == 1)
+	{ 
+		count_operations->rrb++;
+		count_operations->total++;
+	}
+	else
+		write(1, "rrb\n", 4);
 }
 
-void	rrr(t_stack *a, t_stack *b)
+void	rrr(t_stack *a, t_stack *b, t_count_operations *count_operations)
 {
 	if (!reverse(a) || !reverse(b))
 		return ;
-	write(1, "rrr\n", 4);
+	if (count_operations->bench == 1)
+	{ 
+		count_operations->rrr++;
+		count_operations->total++;
+	}
+	else
+		write(1, "rrr\n", 4);
 }
