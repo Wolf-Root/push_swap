@@ -27,23 +27,41 @@ static int	rotate(t_stack *s)
 	return (1);
 }
 
-void	ra(t_stack *a)
+void	ra(t_stack *a, t_count_operations *count_operations)
 {
 	if (!rotate(a))
 		return ;
-	write(1, "ra\n", 3);
+	if (count_operations->bench == 1)
+	{ 
+		count_operations->ra++;
+		count_operations->total++;
+	}
+	else
+		write(1, "ra\n", 3);
 }
 
-void	rb(t_stack *b)
+void	rb(t_stack *b, t_count_operations *count_operations)
 {
 	if (!rotate(b))
 		return ;
-	write(1, "rb\n", 3);
+	if (count_operations->bench == 1)
+	{ 
+		count_operations->rb++;
+		count_operations->total++;
+	}
+	else
+		write(1, "rb\n", 3);
 }
 
-void	rr(t_stack *a, t_stack *b)
+void	rr(t_stack *a, t_stack *b, t_count_operations *count_operations)
 {
 	if (!rotate(a) || !rotate(b))
 		return ;
-	write(1, "rr\n", 3);
+	if (count_operations->bench == 1)
+	{ 
+		count_operations->rr++;
+		count_operations->total++;
+	}
+	else
+		write(1, "rr\n", 3);
 }
