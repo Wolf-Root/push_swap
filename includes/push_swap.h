@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/09 21:24:50 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:56:35 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
-typedef struct operation_counts
+typedef struct s_ops_count
 {
 	int		bench;
 	size_t	pa;
@@ -60,15 +60,8 @@ typedef struct operation_counts
 	size_t	sb;
 	size_t	ss;
 	size_t	total;
-}	t_count_operations;
+}	t_ops_count;
 
-typedef void	(*ptr_func_algo)(t_stack *a, t_stack *b ,t_count_operations *count_operations);
-
-typedef struct s_algo_selection
-{
-	const char		*flag;
-	ptr_func_algo	selection;
-}	t_algorithm;
 
 // Functions prototypes:
 int		ft_strcmp(const char *s1, const char *s2);
@@ -81,30 +74,28 @@ void	stack_free(t_stack *s);
 double	ft_disorder_calculation(t_stack a);
 void	ft_ranking(t_stack *a);
 int		ft_calculate_sqrt(int size);
+int		is_sorted(t_stack s);
 
 // Operations:
-void	pa(t_stack *a, t_stack *b, t_count_operations *count_operations);
-void	pb(t_stack *a, t_stack *b, t_count_operations *count_operations);
-void	rra(t_stack *a, t_count_operations *count_operations);
-void	rrb(t_stack *b, t_count_operations *count_operations);
-void	rrr(t_stack *a, t_stack *b, t_count_operations *count_operations);
-void	ra(t_stack *a, t_count_operations *count_operations);
-void	rb(t_stack *b, t_count_operations *count_operations);
-void	rr(t_stack *a, t_stack *b, t_count_operations *count_operations);
-void	sa(t_stack *a, t_count_operations *count_operations);
-void	sb(t_stack *b, t_count_operations *count_operations);
-void	ss(t_stack *a, t_stack *b, t_count_operations *count_operations);
+void	pa(t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	pb(t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	rra(t_stack *a, t_ops_count *ops_count);
+void	rrb(t_stack *b, t_ops_count *ops_count);
+void	rrr(t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	ra(t_stack *a, t_ops_count *ops_count);
+void	rb(t_stack *b, t_ops_count *ops_count);
+void	rr(t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	sa(t_stack *a, t_ops_count *ops_count);
+void	sb(t_stack *b, t_ops_count *ops_count);
+void	ss(t_stack *a, t_stack *b, t_ops_count *ops_count);
 
 // Algorithms:
+void	sort_three(t_stack *a, t_ops_count *ops_count);
+void	simple(t_stack *a, t_stack *b, t_ops_count *ops_count);
 int		algorithm_checker(t_stack *a);
-void	algorithm_selection(t_strategy *t, t_stack *a, t_stack *b, t_count_operations *count_operations);
-void	complex_algorithm(t_stack *a, t_stack *b, t_count_operations *count_operations);
-
-void	medium_chunk_based(t_stack *a, t_stack *b, t_count_operations *count_operations);
-void	adaptive_algorithm(t_stack *a, t_stack *b, t_count_operations *count_operations);
-
-int		is_sorted(t_stack s);
-void	sort_three(t_stack *a);
-void	simple(t_stack *a, t_stack *b);
+void	algorithm_selection(t_strategy strategy, t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	adaptive_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count);
 
 #endif
