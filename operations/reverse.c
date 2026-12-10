@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   reverse.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:38:04 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/09 18:43:10 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:27:06 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int reverse(t_stack *s)
 	return (1);
 }
 
-void	rra(t_stack *a, t_count_operations *count_operations)
+void	rra(t_stack *a, t_ops_count *count_operations)
 {
 	if (!reverse(a))
 		return ;
@@ -40,7 +40,7 @@ void	rra(t_stack *a, t_count_operations *count_operations)
 		write(1, "rra\n", 4);
 }
 
-void	rrb(t_stack *b, t_count_operations *count_operations)
+void	rrb(t_stack *b, t_ops_count *count_operations)
 {
 	if (!reverse(b))
 		return ;
@@ -53,7 +53,7 @@ void	rrb(t_stack *b, t_count_operations *count_operations)
 		write(1, "rrb\n", 4);
 }
 
-void	rrr(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void	rrr(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (!reverse(a) || !reverse(b))
 		return ;

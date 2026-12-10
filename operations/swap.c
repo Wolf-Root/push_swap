@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:52:49 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/09 18:43:18 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:27:06 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int swap(t_stack *s)
 	return (1);
 }
 
-void	sa(t_stack *a, t_count_operations *count_operations)
+void	sa(t_stack *a, t_ops_count *count_operations)
 {
 	if (!swap(a))
 		return ;
@@ -40,7 +40,7 @@ void	sa(t_stack *a, t_count_operations *count_operations)
 		write(1, "sa\n", 3);
 }
 
-void	sb(t_stack *b, t_count_operations *count_operations)
+void	sb(t_stack *b, t_ops_count *count_operations)
 {
 	if (!swap(b))
 		return ;
@@ -53,7 +53,7 @@ void	sb(t_stack *b, t_count_operations *count_operations)
 		write(1, "sb\n", 3);
 }
 
-void	ss(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void	ss(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (!swap(a) || !swap(b))
 		return ;

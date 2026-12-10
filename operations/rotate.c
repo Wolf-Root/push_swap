@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 09:55:12 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/09 18:43:16 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:27:06 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int rotate(t_stack *s)
 	return (1);
 }
 
-void	ra(t_stack *a, t_count_operations *count_operations)
+void	ra(t_stack *a, t_ops_count *count_operations)
 {
 	if (!rotate(a))
 		return ;
@@ -40,7 +40,7 @@ void	ra(t_stack *a, t_count_operations *count_operations)
 		write(1, "ra\n", 3);
 }
 
-void	rb(t_stack *b, t_count_operations *count_operations)
+void	rb(t_stack *b, t_ops_count *count_operations)
 {
 	if (!rotate(b))
 		return ;
@@ -53,7 +53,7 @@ void	rb(t_stack *b, t_count_operations *count_operations)
 		write(1, "rb\n", 3);
 }
 
-void	rr(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void	rr(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (!rotate(a) || !rotate(b))
 		return ;

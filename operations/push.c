@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:25:55 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/09 18:43:04 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:27:06 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static void push(t_stack *src, t_stack *des)
 	des->size += 1;
 }
 
-void	pa(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void	pa(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (b->size < 1)
 		return ;
@@ -39,7 +39,7 @@ void	pa(t_stack *a, t_stack *b, t_count_operations *count_operations)
 		write(1, "pa\n", 3);
 }
 
-void	pb(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void	pb(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (a->size < 1)
 		return;
