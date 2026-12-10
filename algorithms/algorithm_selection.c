@@ -10,33 +10,16 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "../includes/push_swap.h"
 
-void initilizing_algorithms(t_algorithm *arr)
+void algorithm_selection(t_strategy strategy, t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
-    arr[0] = (t_algorithm){"--simple", simple_algorithm};
-    arr[1] = (t_algorithm){"--complex", complex_algorithm};
-    arr[2] = (t_algorithm){"--medium", medium_chunk_based};
-    arr[3] = (t_algorithm){"--adaptive", adaptive_algorithm};
+	if (ft_strcmp(strategy.strategy, "simple"))
+		simple(a, b, count_operations);
+	if (ft_strcmp(strategy.strategy, "medium"))
+		medium_chunk_based(a, b, count_operations);
+	if (ft_strcmp(strategy.strategy, "complex"))
+		complex_algorithm(a, b, count_operations);
+	if (ft_strcmp(strategy.strategy, "adaptive"))
+		adaptive_algorithm(a, b, count_operations);
 }
-
-void algorithm_selection(t_strategy *t, t_stack *a, t_stack *b, t_count_operations *count_operations)
-{
-    int i;
-    t_algorithm arr[4];
-
-    initilizing_algorithms(arr);
-    if (t->is_there_strategy == 0)
-        arr[3].selection(a, b, count_operations);
-    i = 0;
-    while (i < 4)
-    {
-        if (!ft_strcmp(t->strategy, arr[i].flag))
-        {
-            arr[i].selection(a, b, count_operations);
-            return;
-        }
-        i++;
-    }
-}
-

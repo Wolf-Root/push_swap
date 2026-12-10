@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   simple_algorithm.c                                 :+:      :+:    :+:   */
+/*   complex_algorithm.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 18:40:13 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/09 18:42:03 by yfarhat          ###   ########.fr       */
+/*   Created: 2026/12/09 18:39:51 by yfarhat           #+#    #+#             */
+/*   Updated: 2026/12/10 14:34:29 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "../includes/push_swap.h"
 
-void simple_algorithm(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void complex_algorithm(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
     (void)a;
     (void)b;

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   algorithm_checker.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:45 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/09 18:41:51 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:27:32 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "../includes/push_swap.h"
 
 int algorithm_checker(t_stack *a)
 {

@@ -1,20 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   complex_algorithm.c                                :+:      :+:    :+:   */
+/*   ft_sqrt_calculation.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 18:39:51 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/09 18:41:24 by yfarhat          ###   ########.fr       */
+/*   Created: 2026/12/09 18:39:53 by yfarhat           #+#    #+#             */
+/*   Updated: 2026/12/10 14:34:38 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
-
-void complex_algorithm(t_stack *a, t_stack *b, t_count_operations *count_operations)
+int ft_calculate_sqrt(int size)
 {
-    (void)a;
-    (void)b;
-    (void)count_operations;
+    int i;
+
+    i = 1;
+    while (i <= size / i)
+        i++;
+    return (i - 1);
 }

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   medium_chunk_based.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:57 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/09 18:40:52 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:34:44 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/push_swap.h"
+#include "../includes/push_swap.h"
 
 static void find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
 {
@@ -23,7 +23,7 @@ static void find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
         t = t->next;
     }
 }
-static void phase_2(t_stack *a, t_stack *b, t_count_operations *count_operations)
+static void phase_2(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
     int top_rank;
     int pos;
@@ -48,7 +48,7 @@ static void phase_2(t_stack *a, t_stack *b, t_count_operations *count_operations
     }
 }
 
-void medium_chunk_based(t_stack *a, t_stack *b, t_count_operations *count_operations)
+void medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
     int limit;
     t_node *t;
