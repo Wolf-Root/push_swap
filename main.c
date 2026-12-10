@@ -6,7 +6,7 @@
 /*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/09 18:42:25 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/10 12:31:42 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static void print_stack(t_stack *s, char name)
 static void ft_bench(double disorder, t_strategy strategy, t_count_operations *count_operations)
 {
 	ft_printf("[bench] Disorder =  %f%%\n", disorder);
-	ft_printf("[bench] strategy:  %s / O(%s)\n", strategy.strategy);
+	ft_printf("[bench] strategy:  %s / O()\n", strategy.strategy);
 	ft_printf("[bench] total_ops:  %d\n", count_operations->total);
 	ft_printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n", count_operations->sa, count_operations->sb, count_operations->ss, count_operations->pa, count_operations->pb);
 	ft_printf("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n", count_operations->ra, count_operations->rb, count_operations->rr, count_operations->rra, count_operations->rrb, count_operations->rrr);
