@@ -6,16 +6,16 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:53 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/10 14:34:38 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:25:03 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int ft_calculate_sqrt(int size)
+int	ft_calculate_sqrt(int size)
 {
-    int i;
+	int	i;
 
-    i = 1;
-    while (i <= size / i)
-        i++;
-    return (i - 1);
+	i = 1;
+	while (i <= size / i)
+		i++;
+	return (i - 1);
 }
