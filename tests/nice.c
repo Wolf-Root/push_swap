@@ -6,7 +6,7 @@
 /*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:47:20 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/10 15:08:01 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/10 19:49:35 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,31 +14,32 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-static int ft_filler(char *buff, int n)
+static int msx_bit(int n)
 {
-    int i ;
+    int i;
 
     i = 0;
     while (n > 0)
     {
-        buff[i] = n % 2 + '0';
         n /= 2;
         i++;
     }
-    buff[i] = '\0';
+    
     return (i);
 }
-
 int main ()
 {
     int n;
     char *buff;
+
     
-    n = 5;
+    n = 2000000000;
     buff = malloc((sizeof(n) * 8) + 1);
-    int last = ft_filler(buff, n);
+
+    int max_bits = ft_filler(buff, n);
+    
     printf("buff = %s\n", buff);
-    printf("last = %d\n", last);
+    printf("MAX BITS = %d\n", max_bits);
     free(buff);
     return 0;
 }
