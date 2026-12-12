@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 16:28:52 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:52:03 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static void	print_stack(t_stack *s, char name)
 }
 
 static void	initialize(t_stack *a, t_stack *b,
-						t_strategy *strategy, t_ops_count *op_cou)
+						t_strategy *strategy, t_ops_count *ops_count)
 {
 	a->size = 0;
 	a->top = NULL;
@@ -39,24 +39,19 @@ static void	initialize(t_stack *a, t_stack *b,
 	strategy->strategy = "--adaptive";
 	strategy->bench = 0;
 	strategy->is_there_strategy = 0;
-	ft_bzero(op_cou, sizeof(t_ops_count));
+	ft_bzero(ops_count, sizeof(t_ops_count));
 }
 
 static int	success(t_stack *a, t_stack *b,
 						t_strategy strategy, t_ops_count *ops_count)
 {
-	double	disorder;
-
 	if (a->size < 2 || is_sorted(*a))
 	{
 		free_stacks(a, b);
 		return (0);
 	}
-	disorder = ft_disorder_calculation(*a);
 	ft_ranking(a);
 	algorithm_selection(strategy, a, b, ops_count);
-	if (strategy.bench)
-		bench(disorder, strategy, *ops_count);
 	return (1);
 }
 
