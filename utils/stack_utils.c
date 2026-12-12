@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:02:21 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/01 10:58:55 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:50:03 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,15 +60,22 @@ int	is_in_stack(t_stack *s, int value)
 	return (0);
 }
 
-void	stack_free(t_stack *s)
+void	free_stacks(t_stack *a, t_stack *b)
 {
 	t_node	*tmp;
 
-	while (s->top)
+	while (a->top)
 	{
-		tmp = s->top->next;
-		free(s->top);
-		s->top = tmp;
+		tmp = a->top->next;
+		free(a->top);
+		a->top = tmp;
 	}
-	s->size = 0;
+	while (b->top)
+	{
+		tmp = b->top->next;
+		free(b->top);
+		b->top = tmp;
+	}
+	a->size = 0;
+	b->size = 0;
 }
