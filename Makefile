@@ -6,7 +6,7 @@ DEBUG_FLAGS = -fsanitize=address
 RM = rm -f
 
 # SRCS
-UTILS = utils/ft_strcmp.c utils/parse_args.c utils/parse_int.c utils/stack_utils.c utils/ft_disorder_calculation.c utils/ft_ranking.c
+UTILS = utils/ft_strcmp.c utils/parse_args.c utils/parse_int.c utils/stack_utils.c utils/ft_disorder_calculation.c utils/ft_ranking.c utils/bench.c
 
 LIBFT = utils/libft/ft_split.c utils/libft/ft_strlen.c utils/libft/ft_substr.c utils/libft/ft_bzero.c
 
