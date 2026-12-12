@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:56:56 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/07 10:43:00 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:57:52 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,14 +81,21 @@ static int	handle_arg(char *arg, t_strategy *strategy, t_stack *a)
 
 int	parse_args(int argc, char **argv, t_strategy *strategy, t_stack *a)
 {
-	int	i;
+	int		i;
+	t_node	*tmp;
 
 	i = 1;
 	while (i < argc)
 	{
 		if (!handle_arg(argv[i], strategy, a))
 		{
-			stack_free(a);
+			while (a->top)
+			{
+				tmp = a->top->next;
+				free(a->top);
+				a->top = tmp;
+			}
+			a->size = 0;
 			return (0);
 		}
 		i++;
