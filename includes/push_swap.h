@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/10 15:56:35 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:50:24 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ typedef struct s_stack
 
 typedef struct s_ops_count
 {
-	int		bench;
 	size_t	pa;
 	size_t	pb;
 	size_t	rra;
@@ -70,11 +69,12 @@ int		parse_args(int argc, char **argv, t_strategy *strategy, t_stack *a);
 t_node	*node_new(int value);
 int		stack_add_back(t_stack *s, int value);
 int		is_in_stack(t_stack *s, int value);
-void	stack_free(t_stack *s);
+void	free_stacks(t_stack *a, t_stack *b);
 double	ft_disorder_calculation(t_stack a);
 void	ft_ranking(t_stack *a);
 int		ft_calculate_sqrt(int size);
 int		is_sorted(t_stack s);
+void	bench(double disorder, t_strategy strategy, t_ops_count ops_count);
 
 // Operations:
 void	pa(t_stack *a, t_stack *b, t_ops_count *ops_count);
