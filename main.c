@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/10 15:12:39 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 12:13:24 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,15 +42,6 @@ static void	initialize(t_stack *a, t_stack *b, t_strategy *strategy, double *dis
 	ft_bzero(op_cou, sizeof(t_ops_count));
 }
 
-static void ft_bench(double disorder, t_strategy strategy, t_ops_count *ops_count)
-{
-	ft_printf("[bench] Disorder =  %f%%\n", disorder);
-	ft_printf("[bench] strategy:  %s / O(%s)\n", strategy.strategy);
-	ft_printf("[bench] total_ops:  %d\n", ops_count->total);
-	ft_printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n", ops_count->sa, ops_count->sb, ops_count->ss, ops_count->pa, ops_count->pb);
-	ft_printf("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n", ops_count->ra, ops_count->rb, ops_count->rr, ops_count->rra, ops_count->rrb, ops_count->rrr);
-}
-
 int main(int argc, char **argv)
 {
 	t_strategy	strategy;
@@ -62,31 +53,29 @@ int main(int argc, char **argv)
 	if (argc < 2)
 		return (0);
 	initialize(&a, &b, &strategy, &disorder, &ops_count);
-	if (!parse_args(argc, argv, &strategy, &a))
+	if (parse_args(argc, argv, &strategy, &a))
 	{
-		write(2, "Error\n", 6);
+		if (a.size < 2 || is_sorted(a))
+		{
+			free_stacks(&a, &b);
+			return (0);
+		}
+		else
+		{
+			disorder = ft_disorder_calculation(a);
+			ft_ranking(&a);
+			algorithm_selection(strategy, &a, &b, &ops_count);
+			if (strategy.bench)
+				bench(disorder, strategy, ops_count);
+		}		
+	}
+	else
+	{
+		ft_printf("Error\n");
+		free_stacks(&a, &b);
 		return (1);
 	}
-	if (a.size >= 2)
-		disorder = ft_disorder_calculation(a);
-	if (is_sorted(a))
-		return (0);
-	ft_ranking(&a);
-	if (strategy.bench)
-	{ 
-		ops_count.bench = 1;
-		algorithm_selection(strategy, &a, &b, &ops_count);
-		ft_bench(disorder, strategy, &ops_count);
-	}
-	else 
-		algorithm_selection(strategy, &a, &b, &ops_count);
-	
-	
 	print_stack(&a, 'A');
-
-	if (a.size == 0)
-		return (0);
-	stack_free(&a);
-	stack_free(&b);
+	free_stacks(&a, &b);
 	return (0);
 }
