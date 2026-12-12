@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:25:55 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/10 14:27:06 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:39:36 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,9 @@ void	pa(t_stack *a, t_stack *b, t_ops_count *count_operations)
 		return ;
 	
 	push(b, a);
-	if (count_operations->bench == 1)
-	{ 
-		count_operations->pa++;
-		count_operations->total++;
-	}
-	else
-		write(1, "pa\n", 3);
+	count_operations->pa++;
+	count_operations->total++;
+	write(1, "pa\n", 3);
 }
 
 void	pb(t_stack *a, t_stack *b, t_ops_count *count_operations)
@@ -44,11 +40,8 @@ void	pb(t_stack *a, t_stack *b, t_ops_count *count_operations)
 	if (a->size < 1)
 		return;
 	push(a, b);
-	if (count_operations->bench == 1)
-	{ 
-		count_operations->pb++;
-		count_operations->total++;
-	}
-	else
-		write(1, "pb\n", 3);
+
+	count_operations->pb++;
+	count_operations->total++;
+	write(1, "pb\n", 3);
 }

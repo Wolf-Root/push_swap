@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:52:49 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/10 14:27:06 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:41:13 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,37 +31,27 @@ void	sa(t_stack *a, t_ops_count *count_operations)
 {
 	if (!swap(a))
 		return ;
-	if (count_operations->bench == 1)
-	{ 
-		count_operations->sa++;
-		count_operations->total++;
-	}
-	else
-		write(1, "sa\n", 3);
+
+	count_operations->sa++;
+	count_operations->total++;
+	write(1, "sa\n", 3);
 }
 
 void	sb(t_stack *b, t_ops_count *count_operations)
 {
 	if (!swap(b))
 		return ;
-	if (count_operations->bench == 1)
-	{
-		count_operations->sb++;
-		count_operations->total++;
-	}
-	else
-		write(1, "sb\n", 3);
+	count_operations->sb++;
+	count_operations->total++;
+	write(1, "sb\n", 3);
 }
 
 void	ss(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (!swap(a) || !swap(b))
 		return ;
-	if (count_operations->bench == 1)
-	{ 
-		count_operations->ss++;
-		count_operations->total++;
-	}
-	else
-		write(1, "ss\n", 3);
+	
+	count_operations->ss++;
+	count_operations->total++;
+	write(1, "ss\n", 3);
 }

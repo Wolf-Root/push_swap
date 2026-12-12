@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:38:04 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/10 14:27:06 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:40:15 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,37 +31,25 @@ void	rra(t_stack *a, t_ops_count *count_operations)
 {
 	if (!reverse(a))
 		return ;
-	if (count_operations->bench == 1)
-	{ 
-		count_operations->rra++;
-		count_operations->total++;
-	}
-	else
-		write(1, "rra\n", 4);
+	count_operations->rra++;
+	count_operations->total++;
+	write(1, "rra\n", 4);
 }
 
 void	rrb(t_stack *b, t_ops_count *count_operations)
 {
 	if (!reverse(b))
 		return ;
-	if (count_operations->bench == 1)
-	{ 
-		count_operations->rrb++;
-		count_operations->total++;
-	}
-	else
-		write(1, "rrb\n", 4);
+	count_operations->rrb++;
+	count_operations->total++;
+	write(1, "rrb\n", 4);
 }
 
 void	rrr(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (!reverse(a) || !reverse(b))
 		return ;
-	if (count_operations->bench == 1)
-	{ 
-		count_operations->rrr++;
-		count_operations->total++;
-	}
-	else
-		write(1, "rrr\n", 4);
+	count_operations->rrr++;
+	count_operations->total++;
+	write(1, "rrr\n", 4);
 }
