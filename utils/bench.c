@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:52:50 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 11:46:27 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:04:41 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	ft_putstrategy(double disorder, const char *strategy)
 	{
 		if (disorder < 0.2)
 			ft_printf("[bench] strategy:  Adaptive / O(n\u00B2)\n");
-		else if (disorder >= 0.2 || disorder < 0.5)
+		else if (disorder >= 0.2 && disorder < 0.5)
 			ft_printf("[bench] strategy:  Adaptive / O(n\u221An)\n");
 		else
 			ft_printf("[bench] strategy:  Adaptive / O(n log n)\n");
