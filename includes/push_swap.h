@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 11:50:24 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:44:18 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,6 @@ int		algorithm_checker(t_stack *a);
 void	algorithm_selection(t_strategy strategy, t_stack *a, t_stack *b, t_ops_count *ops_count);
 void	complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count);
 void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count);
-void	adaptive_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	adaptive_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count, double disorder);
 
 #endif
