@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:19:30 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/06 16:40:44 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:08:02 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	ft_putchar(int c)
 	unsigned char	ch;
 
 	ch = (unsigned char) c;
-	return (write(1, &ch, 1));
+	return (write(2, &ch, 1));
 }
 
 static int	ft_handle_format(char format, va_list *list)
@@ -31,7 +31,7 @@ static int	ft_handle_format(char format, va_list *list)
 	if (format == 'u')
 		return (ft_putnbr(va_arg(*list, unsigned int)));
 	if (format == 'f')
-		return (ft_putpercent(va_arg(*list, int)));
+		return (ft_putfloat(va_arg(*list, double)));
 	if (format == '%')
 		return (ft_putchar('%'));
 	return (-1);

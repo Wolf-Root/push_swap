@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:53:57 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/05 21:32:26 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:08:53 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 int	ft_putstr(char *str)
 {
 	if (!str)
-		return (write (1, "(null)", 6));
-	return (write(1, str, ft_strlen(str)));
+		return (write (2, "(null)", 6));
+	return (write(2, str, ft_strlen(str)));
 }
 
 static int	ft_putdigits(unsigned long nbr)
@@ -51,13 +51,30 @@ int	ft_putnbr(long nbr)
 	return (count + 1);
 }
 
-int	ft_putpercent(int n)
+int	ft_putfloat(double nbr)
 {
-	int	count;
-	int	res;
+	long	integer;
+	long	decimal;
+	int		count;
+	int		res;
 
 	count = 0;
-	res = ft_putnbr(n / 100);
+	if (nbr < 0)
+	{
+		res = ft_putchar('-');
+		if (res == -1)
+			return (-1);
+		count++;
+		nbr = -nbr;
+	}
+	integer = (long)nbr;
+	decimal = (long)((nbr - integer) * 100 + 0.5);
+	if (decimal == 100)
+	{
+		integer++;
+		decimal = 0;
+	}
+	res = ft_putnbr(integer);
 	if (res == -1)
 		return (-1);
 	count += res;
@@ -65,16 +82,15 @@ int	ft_putpercent(int n)
 	if (res == -1)
 		return (-1);
 	count += res;
-	if (n % 100 < 10)
+	if (decimal < 10)
 	{
 		res = ft_putchar('0');
 		if (res == -1)
 			return (-1);
-		count += res;
+		count++;
 	}
-	res = ft_putnbr(n % 100);
+	res = ft_putnbr(decimal);
 	if (res == -1)
 		return (-1);
-	count += res;
-	return (count);
+	return (count + res);
 }
