@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 16:44:18 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:27:12 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,6 @@ typedef struct s_ops_count
 	size_t	total;
 }	t_ops_count;
 
-
 // Functions prototypes:
 int		ft_strcmp(const char *s1, const char *s2);
 int		parse_int(const char *s, int *value);
@@ -93,9 +92,11 @@ void	ss(t_stack *a, t_stack *b, t_ops_count *ops_count);
 void	sort_three(t_stack *a, t_ops_count *ops_count);
 void	simple(t_stack *a, t_stack *b, t_ops_count *ops_count);
 int		algorithm_checker(t_stack *a);
-void	algorithm_selection(t_strategy strategy, t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	algorithm_selection(t_strategy strategy, t_stack *a,
+			t_stack *b, t_ops_count *ops_count);
 void	complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count);
 void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count);
-void	adaptive_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count, double disorder);
+void	adaptive_algorithm(t_stack *a, t_stack *b,
+			t_ops_count *ops_count, double disorder);
 
 #endif

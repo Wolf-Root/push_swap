@@ -6,16 +6,16 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:52:49 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 11:41:13 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:30:19 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static int swap(t_stack *s)
+static int	swap(t_stack *s)
 {
-	t_node *one;
-	t_node *two;
+	t_node	*one;
+	t_node	*two;
 
 	if (s->size < 2)
 		return (0);
@@ -31,7 +31,6 @@ void	sa(t_stack *a, t_ops_count *count_operations)
 {
 	if (!swap(a))
 		return ;
-
 	count_operations->sa++;
 	count_operations->total++;
 	write(1, "sa\n", 3);
@@ -50,7 +49,6 @@ void	ss(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (!swap(a) || !swap(b))
 		return ;
-	
 	count_operations->ss++;
 	count_operations->total++;
 	write(1, "ss\n", 3);

@@ -6,15 +6,15 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 09:55:12 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 11:40:49 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:29:44 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static int rotate(t_stack *s)
+static int	rotate(t_stack *s)
 {
-	t_node *last;
+	t_node	*last;
 
 	if (s->size < 2)
 		return (0);
@@ -49,7 +49,6 @@ void	rr(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (!rotate(a) || !rotate(b))
 		return ;
-
 	count_operations->rr++;
 	count_operations->total++;
 	write(1, "rr\n", 3);

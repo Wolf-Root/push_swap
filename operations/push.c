@@ -6,15 +6,15 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:25:55 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 11:39:36 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:28:39 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static void push(t_stack *src, t_stack *des)
+static void	push(t_stack *src, t_stack *des)
 {
-	t_node *src_head;
+	t_node	*src_head;
 
 	src_head = src->top;
 	src->top = src->top->next;
@@ -28,7 +28,6 @@ void	pa(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (b->size < 1)
 		return ;
-	
 	push(b, a);
 	count_operations->pa++;
 	count_operations->total++;
@@ -38,9 +37,8 @@ void	pa(t_stack *a, t_stack *b, t_ops_count *count_operations)
 void	pb(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (a->size < 1)
-		return;
+		return ;
 	push(a, b);
-
 	count_operations->pb++;
 	count_operations->total++;
 	write(1, "pb\n", 3);
