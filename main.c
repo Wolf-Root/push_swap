@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
 /*   Updated: 2026/12/12 20:27:33 by yaboualk         ###   ########.fr       */
@@ -12,9 +12,9 @@
 
 #include "includes/push_swap.h"
 
-static void	print_stack(t_stack *s, char name)
+static void print_stack(t_stack *s, char name)
 {
-	t_node	*tmp;
+	t_node *tmp;
 
 	tmp = s->top;
 	ft_printf("Stack %c size == %d\n", name, s->size);
@@ -55,12 +55,12 @@ static int	success(t_stack *a, t_stack *b,
 	return (1);
 }
 
-int	main(int argc, char **argv)
+int main(int argc, char **argv)
 {
-	t_strategy	strategy;
-	t_stack		a;
-	t_stack		b;
-	t_ops_count	ops_count;
+	t_strategy strategy;
+	t_stack a;
+	t_stack b;
+	t_ops_count ops_count;
 
 	if (argc < 2)
 		return (0);

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   medium_chunk_based.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:57 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/10 16:29:14 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:45:54 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static void	find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
+static void find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
 {
 	*top_rank = b->size - 1;
 	*pos = 0;
@@ -24,11 +24,11 @@ static void	find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
 	}
 }
 
-static void	phase_2(t_stack *a, t_stack *b, t_ops_count *count_operations)
+static void phase_2(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
-	int		top_rank;
-	int		pos;
-	t_node	*t;
+	int top_rank;
+	int pos;
+	t_node *t;
 
 	t = b->top;
 	find_pos(t, &top_rank, &pos, b);
@@ -49,14 +49,12 @@ static void	phase_2(t_stack *a, t_stack *b, t_ops_count *count_operations)
 	}
 }
 
-void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count)
+static void phase_1(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
-	int		limit;
-	t_node	*t;
-	int		chunk_size;
+	int limit;
+	int chunk_size;
+	t_node *t;
 
-	if (algorithm_checker(a))
-		return ;
 	chunk_size = ft_calculate_sqrt(a->size);
 	limit = chunk_size;
 	while (a->size > 0)
@@ -71,5 +69,19 @@ void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count)
 		if (b->size >= limit)
 			limit += chunk_size;
 	}
-	phase_2(a, b, ops_count);
+}
+
+void medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count)
+{
+	if (a->size < 2)
+		return;
+	else if (a->size == 2)
+		sa(a, ops_count);
+	else if (a->size == 3)
+		sort_three(a, ops_count);
+	else
+	{
+		phase_1(a, b, ops_count);
+		phase_2(a, b, ops_count);
+	}
 }
