@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:53:57 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 21:02:29 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/13 12:31:36 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ int	ft_putfloat(double nbr)
 	count = 0;
 	if (nbr < 0)
 	{
-		if (ft_putchar('-'))
+		if (ft_putchar('-') == -1)
 			return (-1);
 		count++;
 		nbr = -nbr;
