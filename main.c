@@ -6,7 +6,7 @@
 /*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/13 18:46:42 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/12 20:27:33 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ static void print_stack(t_stack *s, char name)
 	ft_printf("]\n");
 }
 
-static void initialize(t_stack *a, t_stack *b,
-					   t_strategy *strategy, t_ops_count *ops_count)
+static void	initialize(t_stack *a, t_stack *b,
+	t_strategy *strategy, t_ops_count *ops_count)
 {
 	a->size = 0;
 	a->top = NULL;
@@ -42,8 +42,8 @@ static void initialize(t_stack *a, t_stack *b,
 	ft_bzero(ops_count, sizeof(t_ops_count));
 }
 
-static int success(t_stack *a, t_stack *b,
-				   t_strategy strategy, t_ops_count *ops_count)
+static int	success(t_stack *a, t_stack *b,
+	t_strategy strategy, t_ops_count *ops_count)
 {
 	if (a->size < 2 || is_sorted(*a))
 	{

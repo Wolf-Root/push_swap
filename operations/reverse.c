@@ -6,15 +6,15 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:38:04 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 11:40:15 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:29:15 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static int reverse(t_stack *s)
+static int	reverse(t_stack *s)
 {
-	t_node *before_last;
+	t_node	*before_last;
 
 	if (s->size < 2)
 		return (0);

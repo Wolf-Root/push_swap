@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:53:57 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/11 17:08:53 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/13 12:31:36 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,29 @@ int	ft_putnbr(long nbr)
 	return (count + 1);
 }
 
+static int	ft_putdecimal(long decimal)
+{
+	int	count;
+	int	res;
+
+	count = 0;
+	if (decimal == 100)
+		decimal = 0;
+	if (ft_putchar('.') == -1)
+		return (-1);
+	if (decimal < 10)
+	{
+		res = ft_putchar('0');
+		if (res == -1)
+			return (-1);
+		count += res;
+	}
+	res = ft_putnbr(decimal);
+	if (res == -1)
+		return (-1);
+	return (count + res + 1);
+}
+
 int	ft_putfloat(double nbr)
 {
 	long	integer;
@@ -61,8 +84,7 @@ int	ft_putfloat(double nbr)
 	count = 0;
 	if (nbr < 0)
 	{
-		res = ft_putchar('-');
-		if (res == -1)
+		if (ft_putchar('-') == -1)
 			return (-1);
 		count++;
 		nbr = -nbr;
@@ -70,26 +92,12 @@ int	ft_putfloat(double nbr)
 	integer = (long)nbr;
 	decimal = (long)((nbr - integer) * 100 + 0.5);
 	if (decimal == 100)
-	{
 		integer++;
-		decimal = 0;
-	}
 	res = ft_putnbr(integer);
 	if (res == -1)
 		return (-1);
 	count += res;
-	res = ft_putchar('.');
-	if (res == -1)
-		return (-1);
-	count += res;
-	if (decimal < 10)
-	{
-		res = ft_putchar('0');
-		if (res == -1)
-			return (-1);
-		count++;
-	}
-	res = ft_putnbr(decimal);
+	res = ft_putdecimal(decimal);
 	if (res == -1)
 		return (-1);
 	return (count + res);

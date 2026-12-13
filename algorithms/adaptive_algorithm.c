@@ -6,13 +6,14 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:48 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/12 17:04:11 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:25:17 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-void	adaptive_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count, double disorder)
+void	adaptive_algorithm(t_stack *a, t_stack *b,
+	t_ops_count *ops_count, double disorder)
 {
 	if (disorder < 0.2)
 		simple(a, b, ops_count);
