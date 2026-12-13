@@ -49,27 +49,39 @@ static void	phase_2(t_stack *a, t_stack *b, t_ops_count *count_operations)
 	}
 }
 
-void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count)
+static void phase_1(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
 	int		limit;
-	t_node	*t;
 	int		chunk_size;
-
-	if (algorithm_checker(a))
-		return ;
+	t_node	*t;
+	
 	chunk_size = ft_calculate_sqrt(a->size);
 	limit = chunk_size;
 	while (a->size > 0)
-	{
-		t = a->top;
-		if (t->rank < limit)
-			pb(a, b, ops_count);
-		else
-			ra(a, ops_count);
-		if (t->rank < limit - chunk_size / 2)
-			rb(b, ops_count);
-		if (b->size >= limit)
-			limit += chunk_size;
+		{
+			t = a->top;
+			if (t->rank < limit)
+				pb(a, b, ops_count);
+			else
+				ra(a, ops_count);
+			if (t->rank < limit - chunk_size / 2)
+				rb(b, ops_count);
+			if (b->size >= limit)
+				limit += chunk_size;
+		}
+}
+
+void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count)
+{
+	if (a->size < 2)
+		return ;
+	else if (a->size == 2)
+		sa(a, ops_count);
+	else if (a->size == 3)
+		sort_three(a, ops_count);
+	else
+	{ 
+		phase_1(a, b, ops_count);
+		phase_2(a, b, ops_count);
 	}
-	phase_2(a, b, ops_count);
 }
