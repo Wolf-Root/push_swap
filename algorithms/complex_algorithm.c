@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex_algorithm.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:51 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/10 16:23:58 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:45:41 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int get_max_bits(t_stack *a)
 		max_rank /= 2;
 		i++;
 	}
-	return (i);	
+	return (i);
 }
 
 static int get_bit_index(int rank_number, int max_index)
@@ -53,7 +53,7 @@ static void process_passes(t_stack *a, t_stack *b, t_ops_count *ops_count, int m
 	{
 		if (get_bit_index(a->top->rank, max_index) == 1)
 			ra(a, ops_count);
-		else 
+		else
 			pb(a, b, ops_count);
 		size_a--;
 	}
@@ -61,19 +61,19 @@ static void process_passes(t_stack *a, t_stack *b, t_ops_count *ops_count, int m
 		pa(a, b, ops_count);
 }
 
-void	complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count)
+void complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
 	int max_bits;
 	int bits;
 
 	if (a->size < 2)
-		return ;
+		return;
 	else if (a->size == 2)
 		sa(a, ops_count);
 	else if (a->size == 3)
 		sort_three(a, ops_count);
 	else
-	{ 
+	{
 		bits = 0;
 		max_bits = get_max_bits(a);
 		while (bits < max_bits)
