@@ -28,7 +28,7 @@ static void	print_stack(t_stack *s, char name)
 	}
 	ft_printf("]\n");
 }
-
+	
 static void	initialize(t_stack *a, t_stack *b,
 						t_strategy *strategy, t_ops_count *ops_count)
 {
