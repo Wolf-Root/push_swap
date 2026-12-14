@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/14 22:29:39 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:33:33 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ static void	print_stack(t_stack *s, char name)
 	}
 	ft_printf("]\n");
 }
-
 
 static int	success(t_stack *a, t_stack *b,
 	t_strategy strategy, t_ops_count *ops_count)
