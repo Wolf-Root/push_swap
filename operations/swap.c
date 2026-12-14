@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:52:49 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/14 10:37:26 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:31:17 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,9 @@ void	sa(t_stack *a, t_ops_count *count_operations)
 {
 	if (!swap(a))
 		return ;
-	write(1, "sa\n", 3);
 	if (count_operations)
 	{
+		write(1, "sa\n", 3);
 		count_operations->sa++;
 		count_operations->total++;
 	}
@@ -43,9 +43,9 @@ void	sb(t_stack *b, t_ops_count *count_operations)
 {
 	if (!swap(b))
 		return ;
-	write(1, "sb\n", 3);
 	if (count_operations)
 	{
+		write(1, "sb\n", 3);
 		count_operations->sb++;
 		count_operations->total++;
 	}
@@ -55,9 +55,9 @@ void	ss(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
 	if (!swap(a) || !swap(b))
 		return ;
-	write(1, "ss\n", 3);
 	if (count_operations)
 	{
+		write(1, "ss\n", 3);
 		count_operations->ss++;
 		count_operations->total++;
 	}
