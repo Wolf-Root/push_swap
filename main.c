@@ -6,7 +6,7 @@
 /*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 20:27:33 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:33:33 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,19 +27,6 @@ static void print_stack(t_stack *s, char name)
 		tmp = tmp->next;
 	}
 	ft_printf("]\n");
-}
-
-static void	initialize(t_stack *a, t_stack *b,
-	t_strategy *strategy, t_ops_count *ops_count)
-{
-	a->size = 0;
-	a->top = NULL;
-	b->size = 0;
-	b->top = NULL;
-	strategy->strategy = "--adaptive";
-	strategy->bench = 0;
-	strategy->is_there_strategy = 0;
-	ft_bzero(ops_count, sizeof(t_ops_count));
 }
 
 static int	success(t_stack *a, t_stack *b,
@@ -64,7 +51,7 @@ int main(int argc, char **argv)
 
 	if (argc < 2)
 		return (0);
-	initialize(&a, &b, &strategy, &ops_count);
+	ft_initialize(&a, &b, &strategy, &ops_count);
 	if (parse_args(argc, argv, &strategy, &a))
 	{
 		if (!success(&a, &b, strategy, &ops_count))

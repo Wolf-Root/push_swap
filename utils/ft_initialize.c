@@ -1,27 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strcmp.c                                        :+:      :+:    :+:   */
+/*   ft_initialize.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 14:57:35 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/30 14:37:31 by yaboualk         ###   ########.fr       */
+/*   Created: 2026/12/14 22:09:48 by yaboualk          #+#    #+#             */
+/*   Updated: 2026/12/14 22:26:48 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-int	ft_strcmp(const char *s1, const char *s2)
+void	ft_initialize(t_stack *a, t_stack *b,
+	t_strategy *strategy, t_ops_count *ops_count)
 {
-	size_t	i;
-
-	i = 0;
-	while (s1[i] || s2[i])
+	a->size = 0;
+	a->top = NULL;
+	b->size = 0;
+	b->top = NULL;
+	if (strategy)
 	{
-		if (s1[i] != s2[i])
-			return (s1[i] - s2[i]);
-		i++;
+		strategy->strategy = "--adaptive";
+		strategy->bench = 0;
+		strategy->is_there_strategy = 0;
 	}
-	return (0);
+	if (ops_count)
+		ft_bzero(ops_count, sizeof(t_ops_count));
 }

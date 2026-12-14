@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 20:27:12 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:28:35 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,13 @@
 # define PUSH_SWAP_H
 
 // Include the headers.
-# include <unistd.h> // For `read` and `write`.
-# include <stdlib.h> // For `malloc`, `free` and `exit`.
-# include <stddef.h> // For size_t.
-# include <limits.h> // For INT_MIN, INT_MAX.
+# include <unistd.h>
+# include <stdlib.h>
+# include <stddef.h>
+# include <limits.h>
 
-# include "../utils/ft_printf/ft_printf.h"	// For ft_printf.
-# include "../utils/libft/libft.h"			// For libft functions.	
+# include "../utils/ft_printf/ft_printf.h"
+# include "../utils/libft/libft.h"	
 
 // Types
 typedef unsigned int	t_bool;
@@ -62,7 +62,6 @@ typedef struct s_ops_count
 }	t_ops_count;
 
 // Functions prototypes:
-int		ft_strcmp(const char *s1, const char *s2);
 int		parse_int(const char *s, int *value);
 int		parse_args(int argc, char **argv, t_strategy *strategy, t_stack *a);
 t_node	*node_new(int value);
@@ -74,6 +73,8 @@ void	ft_ranking(t_stack *a);
 int		ft_calculate_sqrt(int size);
 int		is_sorted(t_stack s);
 void	bench(double disorder, t_strategy strategy, t_ops_count ops_count);
+void	ft_initialize(t_stack *a, t_stack *b,
+			t_strategy *strategy, t_ops_count *ops_count);
 
 // Operations:
 void	pa(t_stack *a, t_stack *b, t_ops_count *ops_count);
