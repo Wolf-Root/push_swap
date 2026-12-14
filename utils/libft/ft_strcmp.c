@@ -6,11 +6,11 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:57:35 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/11/30 14:37:31 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:18:43 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/push_swap.h"
+#include "libft.h"
 
 int	ft_strcmp(const char *s1, const char *s2)
 {
