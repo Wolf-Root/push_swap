@@ -1,46 +1,57 @@
 NAME = push_swap
+BONUS_NAME = checker
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-DEBUG_FLAGS = -fsanitize=address
 RM = rm -f
 
-# SRCS
-UTILS = utils/ft_strcmp.c utils/parse_args.c utils/parse_int.c utils/stack_utils.c utils/ft_disorder_calculation.c utils/ft_ranking.c utils/bench.c
+UTILS = utils/parse_args.c utils/parse_int.c utils/stack_utils.c utils/ft_disorder_calculation.c \
+		utils/ft_ranking.c utils/bench.c utils/ft_initialize.c utils/is_sorted.c
 
-LIBFT = utils/libft/ft_split.c utils/libft/ft_strlen.c utils/libft/ft_substr.c utils/libft/ft_bzero.c
+LIBFT = utils/libft/ft_split.c utils/libft/ft_strlen.c \
+		utils/libft/ft_substr.c utils/libft/ft_bzero.c utils/libft/ft_strcmp.c
 
-FT_PRINTF = utils/ft_printf/ft_printf.c utils/ft_printf/ft_printf_utils.c
+FT_PRINTF = utils/ft_printf/ft_printf.c \
+			utils/ft_printf/ft_printf_utils.c
 
 ALGORITHMS = algorithms/adaptive_algorithm.c algorithms/algorithm_selection.c \
-			algorithms/complex_algorithm.c algorithms/ft_sqrt_calculation.c algorithms/is_sorted.c \
+			algorithms/complex_algorithm.c algorithms/ft_sqrt_calculation.c \
 			algorithms/medium_chunk_based.c algorithms/simple.c algorithms/sort_three.c
+			
 
-OPERATIONS = operations/push.c operations/reverse.c operations/rotate.c operations/swap.c
+OPERATIONS = operations/push.c operations/reverse.c \
+			operations/rotate.c operations/swap.c
+
+BONUS = bonus/checker.c
 
 SRCS = main.c $(UTILS) $(LIBFT) $(FT_PRINTF) $(OPERATIONS) $(ALGORITHMS)
 
-HEADERS = includes/*.h
+UTILS_OBJS = $(UTILS:.c=.o) $(LIBFT:.c=.o) $(FT_PRINTF:.c=.o) $(OPERATIONS:.c=.o)
+ALGORITHMS_OBJS = $(ALGORITHMS:.c=.o)
 
-OBJS = $(SRCS:.c=.o)
+HEADERS = includes/push_swap.h utils/ft_printf/ft_printf.h utils/libft/libft.h
+
+BONUS_OBJS = $(BONUS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+bonus: $(BONUS_NAME)
+
+$(NAME): main.o $(UTILS_OBJS) $(ALGORITHMS_OBJS)
+	$(CC) $(CFLAGS) main.o $(UTILS_OBJS) $(ALGORITHMS_OBJS) -o $(NAME)
+
+$(BONUS_NAME): $(BONUS_OBJS) $(UTILS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(UTILS_OBJS) -o $(BONUS_NAME)
 
 %.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-debug: CFLAGS += $(DEBUG_FLAGS)
-debug: re
-
 clean:
-	$(RM) $(OBJS)
+	$(RM) main.o $(UTILS_OBJS) $(ALGORITHMS_OBJS) $(BONUS_OBJS)
 
 fclean: clean
-	$(RM) $(NAME)
+	$(RM) $(NAME) $(BONUS_NAME)
 
 re: fclean all
 
-.PHONY: all debug clean fclean re
+.PHONY: all bonus clean fclean re
