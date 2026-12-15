@@ -12,10 +12,10 @@
 
 #include "../includes/push_swap.h"
 
-static int get_max_bits(t_stack *a)
+static int	get_max_bits(t_stack *a)
 {
-	int i;
-	int max_rank;
+	int	i;
+	int	max_rank;
 
 	max_rank = a->size - 1;
 	i = 0;
@@ -27,10 +27,10 @@ static int get_max_bits(t_stack *a)
 	return (i);
 }
 
-static int get_bit_index(int rank_number, int max_index)
+static int	get_bit_index(int rank_number, int max_index)
 {
-	int i;
-	int result_modulo;
+	int	i;
+	int	result_modulo;
 
 	i = 0;
 	if (rank_number == 0)
@@ -44,9 +44,10 @@ static int get_bit_index(int rank_number, int max_index)
 	return (result_modulo);
 }
 
-static void process_passes(t_stack *a, t_stack *b, t_ops_count *ops_count, int max_index)
+static void	process_passes(t_stack *a, t_stack *b,
+			t_ops_count *ops_count, int max_index)
 {
-	int size_a;
+	int	size_a;
 
 	size_a = a->size;
 	while (size_a > 0)
@@ -61,17 +62,15 @@ static void process_passes(t_stack *a, t_stack *b, t_ops_count *ops_count, int m
 		pa(a, b, ops_count);
 }
 
-void complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count)
+void	complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
-	int max_bits;
-	int bits;
+	int	max_bits;
+	int	bits;
 
 	if (a->size < 2)
-		return;
-	else if (a->size == 2)
-		sa(a, ops_count);
-	else if (a->size == 3)
-		sort_three(a, ops_count);
+		return ;
+	else if (a->size <= 5)
+		simple(a, b, ops_count);
 	else
 	{
 		bits = 0;
