@@ -6,13 +6,13 @@
 /*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:57 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/13 18:45:54 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:33:25 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/push_swap.h"
 
-static void find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
+static void	find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
 {
 	*top_rank = b->size - 1;
 	*pos = 0;
@@ -24,11 +24,11 @@ static void find_pos(t_node *t, int *top_rank, int *pos, t_stack *b)
 	}
 }
 
-static void phase_2(t_stack *a, t_stack *b, t_ops_count *count_operations)
+static void	phase_2(t_stack *a, t_stack *b, t_ops_count *count_operations)
 {
-	int top_rank;
-	int pos;
-	t_node *t;
+	t_node	*t;
+	int		top_rank;
+	int		pos;
 
 	t = b->top;
 	find_pos(t, &top_rank, &pos, b);
@@ -49,11 +49,11 @@ static void phase_2(t_stack *a, t_stack *b, t_ops_count *count_operations)
 	}
 }
 
-static void phase_1(t_stack *a, t_stack *b, t_ops_count *ops_count)
+static void	phase_1(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
-	int limit;
-	int chunk_size;
-	t_node *t;
+	int		limit;
+	int		chunk_size;
+	t_node	*t;
 
 	chunk_size = ft_calculate_sqrt(a->size);
 	limit = chunk_size;
@@ -71,10 +71,10 @@ static void phase_1(t_stack *a, t_stack *b, t_ops_count *ops_count)
 	}
 }
 
-void medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count)
+void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
 	if (a->size < 2)
-		return;
+		return ;
 	else if (a->size <= 5)
 		simple(a, b, ops_count);
 	else
