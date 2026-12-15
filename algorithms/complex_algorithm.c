@@ -68,10 +68,8 @@ void complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count)
 
 	if (a->size < 2)
 		return;
-	else if (a->size == 2)
-		sa(a, ops_count);
-	else if (a->size == 3)
-		sort_three(a, ops_count);
+	else if (a->size <= 5)
+		simple(a, b, ops_count);
 	else
 	{
 		bits = 0;
