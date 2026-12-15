@@ -3,31 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:56:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/14 22:33:33 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:48:12 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/push_swap.h"
-
-static void print_stack(t_stack *s, char name)
-{
-	t_node *tmp;
-
-	tmp = s->top;
-	ft_printf("Stack %c size == %d\n", name, s->size);
-	ft_printf("Stack %c = [ ", name);
-	while (tmp)
-	{
-		ft_printf("%d ", tmp->value);
-		if (tmp->next)
-			ft_printf("-> ");
-		tmp = tmp->next;
-	}
-	ft_printf("]\n");
-}
 
 static int	success(t_stack *a, t_stack *b,
 	t_strategy strategy, t_ops_count *ops_count)
@@ -42,12 +25,12 @@ static int	success(t_stack *a, t_stack *b,
 	return (1);
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-	t_strategy strategy;
-	t_stack a;
-	t_stack b;
-	t_ops_count ops_count;
+	t_strategy	strategy;
+	t_stack		a;
+	t_stack		b;
+	t_ops_count	ops_count;
 
 	if (argc < 2)
 		return (0);
@@ -63,7 +46,6 @@ int main(int argc, char **argv)
 		free_stacks(&a, &b);
 		return (1);
 	}
-	print_stack(&a, 'A');
 	free_stacks(&a, &b);
 	return (0);
 }
