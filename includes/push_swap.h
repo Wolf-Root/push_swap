@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/14 22:28:35 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:10:45 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 # include <stddef.h>
 # include <limits.h>
 
-# include "../utils/ft_printf/ft_printf.h"
-# include "../utils/libft/libft.h"	
+# include "ft_printf.h"
+# include "libft.h"	
 
 // Types
 typedef unsigned int	t_bool;

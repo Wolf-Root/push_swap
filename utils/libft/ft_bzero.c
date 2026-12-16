@@ -6,11 +6,11 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 15:51:32 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/10 12:09:36 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:09:08 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../../includes/libft.h"
 
 void	ft_bzero(void *s, size_t n)
 {

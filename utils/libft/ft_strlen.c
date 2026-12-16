@@ -6,11 +6,11 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:26:00 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/07 10:26:03 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:09:26 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../../includes/libft.h"
 
 size_t	ft_strlen(const char *str)
 {

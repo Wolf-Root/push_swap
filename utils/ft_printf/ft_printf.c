@@ -6,11 +6,11 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 10:19:30 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/11 17:08:02 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:10:28 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "../../includes/ft_printf.h"
 
 int	ft_putchar(int c)
 {

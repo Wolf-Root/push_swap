@@ -6,11 +6,11 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:57:35 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/14 22:18:43 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:09:21 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../../includes/libft.h"
 
 int	ft_strcmp(const char *s1, const char *s2)
 {

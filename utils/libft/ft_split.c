@@ -6,11 +6,11 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 17:08:37 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/07 10:25:37 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:09:14 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../../includes/libft.h"
 
 void	free_parts(char **parts)
 {
