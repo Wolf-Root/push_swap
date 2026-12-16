@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:51 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/15 18:50:18 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 10:37:53 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,10 +69,8 @@ void	complex_algorithm(t_stack *a, t_stack *b, t_ops_count *ops_count)
 
 	if (a->size < 2)
 		return ;
-	else if (a->size == 2)
-		sa(a, ops_count);
-	else if (a->size == 3)
-		sort_three(a, ops_count);
+	else if (a->size <= 5)
+		simple(a, b, ops_count);
 	else
 	{
 		bits = 0;
