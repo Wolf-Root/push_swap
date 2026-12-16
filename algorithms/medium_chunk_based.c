@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:39:57 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/16 10:38:38 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:06:07 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ void	medium_chunk_based(t_stack *a, t_stack *b, t_ops_count *ops_count)
 	if (a->size < 2)
 		return ;
 	else if (a->size <= 5)
-		simple(a, b, ops_count);
+		sort_under_six(a, b, ops_count);
 	else
 	{
 		phase_1(a, b, ops_count);

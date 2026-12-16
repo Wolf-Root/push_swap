@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_three.c                                       :+:      :+:    :+:   */
+/*   sort_under_six.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:54:02 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/10 14:37:27 by yaboualk         ###   ########.fr       */
+/*   Created: 2026/12/16 16:40:54 by yaboualk          #+#    #+#             */
+/*   Updated: 2026/12/16 17:04:34 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,13 @@ void	sort_three(t_stack *a, t_ops_count *ops_count)
 			rra(a, ops_count);
 		tmp = tmp->next;
 	}
+}
+void	sort_under_six(t_stack *a, t_stack *b, t_ops_count *ops_count)
+{
+	if (a->size == 2 && !is_sorted(*a))
+		sa(a, ops_count);
+	else if (a->size == 3 && !is_sorted(*a))
+		sort_three(a, ops_count);
+	else
+		selection_sort(a, b, ops_count);
 }

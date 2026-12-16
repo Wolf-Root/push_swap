@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 20:55:08 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/10 15:12:00 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:06:48 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	push_min_to_top(t_stack *a, int index, t_ops_count *ops_count)
 	}
 }
 
-static void	selection_sort(t_stack *a, t_stack *b, t_ops_count *ops_count)
+void	selection_sort(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
 	while (a->size > 3)
 	{
@@ -66,10 +66,8 @@ void	simple(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
 	if (a->size < 2)
 		return ;
-	else if (a->size == 2)
-		sa(a, ops_count);
-	else if (a->size == 3)
-		sort_three(a, ops_count);
+	else if (a->size <= 5)
+		sort_under_six(a, b, ops_count);
 	else
 		selection_sort(a, b, ops_count);
 }

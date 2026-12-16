@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/16 14:10:45 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:05:45 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,8 @@ void	ss(t_stack *a, t_stack *b, t_ops_count *ops_count);
 
 // Algorithms:
 void	sort_three(t_stack *a, t_ops_count *ops_count);
+void	sort_under_six(t_stack *a, t_stack *b, t_ops_count *ops_count);
+void	selection_sort(t_stack *a, t_stack *b, t_ops_count *ops_count);
 void	simple(t_stack *a, t_stack *b, t_ops_count *ops_count);
 int		algorithm_checker(t_stack *a);
 void	algorithm_selection(t_strategy strategy, t_stack *a,
