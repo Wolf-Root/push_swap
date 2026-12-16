@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:40:54 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/16 17:04:34 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:47:44 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ void	sort_three(t_stack *a, t_ops_count *ops_count)
 		tmp = tmp->next;
 	}
 }
+
 void	sort_under_six(t_stack *a, t_stack *b, t_ops_count *ops_count)
 {
 	if (a->size == 2 && !is_sorted(*a))
