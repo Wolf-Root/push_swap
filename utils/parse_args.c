@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 15:56:56 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/12 11:57:52 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:23:15 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,8 +71,11 @@ static int	handle_arg(char *arg, t_strategy *strategy, t_stack *a)
 	char	**parts;
 	int		ok;
 
-	if (arg[0] == '-' && arg[1] == '-')
-		return (parse_flag(arg, strategy));
+	if (strategy)
+	{
+		if (arg[0] == '-' && arg[1] == '-')
+			return (parse_flag(arg, strategy));
+	}
 	parts = ft_split(arg, ' ');
 	ok = add_parts(parts, a);
 	free_parts(parts);
