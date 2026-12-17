@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 12:34:55 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/14 22:16:12 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:21:34 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	handle_ops(const char *ops, t_stack *a, t_stack *b)
 int	ft_read(t_stack *a, t_stack *b)
 {
 	char	*buffer;
-	size_t	bytes_read;
+	ssize_t	bytes_read;
 	size_t	i;
 
 	i = 0;
