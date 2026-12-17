@@ -6,7 +6,7 @@
 /*   By: yaboualk <yaboualk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:13:15 by yaboualk          #+#    #+#             */
-/*   Updated: 2026/12/16 17:05:45 by yaboualk         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:00:08 by yaboualk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 // Include the headers.
 # include <unistd.h>
 # include <stdlib.h>
-# include <stddef.h>
 # include <limits.h>
 
 # include "ft_printf.h"
