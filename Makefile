@@ -14,7 +14,7 @@ LIBFT = utils/libft/ft_split.c utils/libft/ft_strlen.c \
 FT_PRINTF = utils/ft_printf/ft_printf.c utils/ft_printf/ft_printf_utils.c
 
 ALGORITHMS = algorithms/adaptive_algorithm.c algorithms/algorithm_selection.c \
-			algorithms/complex_algorithm.c algorithms/ft_sqrt_calculation.c \
+			algorithms/complex_algorithm.c algorithms/ft_calculate_sqrt.c \
 			algorithms/medium_chunk_based.c algorithms/simple.c algorithms/sort_under_six.c
 
 OPERATIONS = operations/push.c operations/reverse.c \
