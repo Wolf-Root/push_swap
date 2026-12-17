@@ -2,8 +2,6 @@
 
 # Push_swap
 
-> Because Swap_push doesn't feel as natural
-
 ## Description
 
 **Push_swap** is an algorithm project from the 42 curriculum.
